@@ -4,6 +4,6 @@
 |**Project title** |    |                       
 |Akash|         |                 
 |Taufiq|         |                
-|Tahiyad 3 name|         |                   
+|Tahiyad |         |                   
 |Author 4 name|         |                               
 |Evaluation mode |      |                   
