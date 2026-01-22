@@ -1,11 +1,15 @@
 # Report index
 * [Group information](home)
-* [DL1. RESTful API description](RESTTful-API-description)
-* [DL2. Database design and implementation](Database-design-and-implementation)
-* [DL3. RESTful API implementation](restful-api-implementation)
-* [DL4. RESTful API documentation and hypermedia](RESTful-API-documentation-and-hypermedia)
-* [DL5. API Comsumption (Client + Auxiliary service)](API-consumption)
-* [FINAL. Reflection and evaluation](analysis-and-reflection)
-* [Project Management and Exercises](project_management_and_exercises)
-* [Meetings](meetings)
+* [DL1. API description](API-description)
+* [DL2. Database](Database)
+* [DL3. API implementation](API-implementation)
+* [DL4. API documentation and deployment](API-documentation-and-deployment)
+* [DL5. API client and Auxiliary Service](API-consumption)
+* FINAL. Reflection and evaluation
+  * [Reflection and feedback. Student 1](reflection-and-feedback-1)
+  * [Reflection and feedback. Student 2](reflection-and-feedback-2)
+  * [Reflection and feedback. Student 3](reflection-and-feedback-3)
+  * [Reflection and feedback. Student 4](reflection-and-feedback-4)
+* [Extra Work](extra_work.md)
+* [Project Management and Exercises](project-management-and-exercises)
 

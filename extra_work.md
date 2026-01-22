@@ -27,7 +27,15 @@ You can get a maximum of 15 points. Those points can only be used if the student
 
 ---
 
-# Resources allocation
+# Use of AI
+
+---
+
+:pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
+
+---
+
+# Resources allocation 
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
 |||| 
