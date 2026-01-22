@@ -1,9 +1,9 @@
-|**Programmable Web Project** <br/>   *Spring 2024*||
+|**Programmable Web Project** <br/>   *Spring 2026*||
 |:--------------------------------------: |:----| 
 |**Group Number**|     |                        
 |**Project title** |    |                       
-|Akash 1 name|         |                 
-|Taufiq 2 name|         |                
-|Author 3 name|         |                   
+|Akash Bappy|         |                 
+|Taufiq Ahmed|         |                
+|Mesbaul Islam|         |                   
 |Author 4 name|         |                               
 |Evaluation mode |      |                   
