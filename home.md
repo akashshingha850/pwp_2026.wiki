@@ -1,10 +1,9 @@
 |**Programmable Web Project** <br/>   *Spring 2026*||
 |:--------------------------------------: |:----                      
-|**Project title** |     |                       
-|Author 1 name|          |                 
-|Author 2 name|          |                
-|Author 3 name|          |                   
-|Author 4 name|          |                               
+|**EyesEdge** |     |                       
+|Author 1: Akash Bappy|          |                 
+|Author 2: Taufiq Ahmed|          |                
+|Author 3: Mesbahul Islam|          |                                                  
 |Evaluation mode |       |
 |API repo|               |
 |Client Repo|            |
