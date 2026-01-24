@@ -48,7 +48,7 @@ You can get a maximum of 5 points after completing this Chapter. More detailed e
 
 Describe the API you are going to implement. Also describe the larger imaginary architecture that would exist around that API - while you do not need to implement these other components, they will be helpful in imagining context for your API. Your API will be a component that stores, and offers an interface to, some important data in the larger ecosystem. Think about a larger system, and then take out one key piece to examine - this will be your API.
 
-Describe the API briefly and comment what is the main functionality that it exposes. Focus in the API not in any specific application that is using this API. Take into account that in the end, a Web API is an encapsulated functionality as well as the interface to access that functionality. Remember that your API is just one part of a larger machine. It does not need to do everything. There will be other components in the system to do those things. This course focuses on creating a small API in detail - thinking too big from the start will drown you in work later. 
+Describe the API briefly and comment what is the main functionality that it exposes. Focus in the API not in any specific application that is using this API. Take into account that in the end, a WEB API is an encapsulated functionality as well as the interface to access that functionality. Remember that your API is just one part of a larger machine. It does not need to do everything. There will be other components in the system to do those things. This course focuses on creating a small API in detail - thinking too big from the start will drown you in work later. 
 
 A really short version of an overview for the RESTful Web API could be: 
 
@@ -60,7 +60,18 @@ A really short version of an overview for the RESTful Web API could be:
 
 ---
 
-:pencil2: *Write your description here*
+The EyesEdge Web API provides a RESTful interface for a motion-detecting security camera system built with edge computing hardware. The API manages security camera data, captured images, motion events, object detections, and alert notifications.
+
+The main functionality of this API includes:
+- Managing camera configurations and settings
+- Storing and retrieving captured images
+- Recording and querying motion detection events
+- Storing object detection results from YOLO and COCO dataset analysis
+- Managing alert notifications for motion events
+
+The API serves as the central data storage and interface component in a larger security monitoring architecture. An edge computer with an attached camera performs real-time motion detection and object recognition. When motion is detected, the edge computer captures images and sends detection data to this API via POST requests. A client application then retrieves this data via GET requests to display live and historical footage to users.
+
+The API uses persistent storage with SQLite or JSON for data management. It exposes the following main resources: `/cameras`, `/images`, `/motions`, `/detections`, and `/alerts`. Each resource supports standard CRUD operations for creating, reading, updating, and deleting data.
 
 ---
 
@@ -72,7 +83,7 @@ A really short version of an overview for the RESTful Web API could be:
 </summary>
 
 <bloquote>
-<strong>Identify and define</strong> the <strong>main concepts</strong> and describe the <strong>relations</strong> among them textually. Roughly, a concept is a real-world entity that is expected to be of interest to users or other services. This section will be a guideline for choosing your resources to implement in Deadline 3. Students should remember that some of the concepts might not be a resource by themselves, but just a part of it (resource property). In this section, students should not describe the RESTful resources, but identify which are the main ideas of the API. Do not forget to include the relations among the concepts.
+<strong>Define</strong> the <strong>main concepts</strong> and describe the <strong>relations</strong> among them textually. Roughly, a concept is a real-world entity that is expected to be of interest to users or other services. This section will be a guideline for choosing your resources to implement in Deadline 3. Students should remember that some of the concepts might not be a resource by themselves, but just a part of it (resource property). In this section, students should not describe the RESTful resources, but identify which are the main ideas of the API. Do not forget to include the relations among the concepts.
 
 A description of the main concepts for the Forum API could be: 
 
@@ -89,11 +100,32 @@ This section is important because it outlines the concepts that you will later i
 
 ---
 
-:pencil2: *Write your text here and draw the diagram*
+The EyesEdge API is built around the following main concepts:
+
+**Camera**: Represents a physical security camera device. Each camera has configuration settings such as resolution (720p, 1080p, 4K), image quality, compression level, motion detection sensitivity, object detection settings, and network parameters. A camera can capture multiple images and trigger multiple motion events.
+
+**Image**: Represents a captured photograph from a camera. Images are captured automatically when motion is detected. Each image is associated with one camera and may be linked to a motion event.
+
+**Motion**: Represents a motion detection event. When the edge computer detects movement in the camera feed, it creates a motion record with timestamp and metadata. Each motion event is associated with one camera and may have multiple detections and one or more images attached.
+
+**Detection**: Represents an object detected within a captured image using YOLO with the COCO dataset. Each detection includes the object class name (from 80 COCO classes) and a confidence score. Multiple detections can be associated with a single motion event or image.
+
+**Alert**: Represents a notification triggered by motion or detection events. Alerts are created based on configured rules and can notify users of activity. Each alert is linked to a motion event.
+
+**Relations**:
+- A camera has zero or more images
+- A camera has zero or more motion events
+- A motion event belongs to one camera
+- A motion event has zero or more images
+- A motion event has zero or more detections
+- A motion event may trigger one alert
+- An image belongs to one camera
+- An image may be associated with one motion event
+- A detection belongs to one motion event or image
 
 ---
 
-## API consumers
+## API Consumers
 <details>
 <summary>
 :bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
@@ -107,7 +139,28 @@ Describe at least one client and one service that could use your Web API. You mu
 
 ---
 
-:pencil2: *Write your text here*
+**Client Application (Web Interface)**
+
+The client application is a web-based interface that allows users to monitor their security cameras and review motion events. The client uses this API to:
+- Retrieve the list of configured cameras via GET `/cameras`
+- Fetch captured images for viewing via GET `/images`
+- Query motion events and display them in a timeline view via GET `/motions`
+- View object detection results (class names and confidence scores) via GET `/detections`
+- Configure alert settings and view triggered alerts via GET and POST `/alerts`
+- Modify camera settings such as resolution and sensitivity via PUT `/cameras`
+
+The client provides a 5-tab GUI interface with the following sections: Liveview for real-time monitoring, Playback for historical footage review, Logs for system events and motion history, Analytics for detection statistics and reports, and Settings for camera configuration.
+
+**Auxiliary Service (Edge Computer)**
+
+The auxiliary service runs continuously on an edge computer connected to the physical camera hardware. This service uses the API to:
+- Register new cameras via POST `/cameras`
+- Upload captured images when motion is detected via POST `/images`
+- Create motion event records with timestamps via POST `/motions`
+- Send object detection results (class names and confidence scores from YOLO analysis) via POST `/detections`
+- Trigger alerts based on configured rules via POST `/alerts`
+
+The edge computer performs real-time motion detection using computer vision. When motion is detected, it runs object detection using the YOLO model with the COCO dataset (80 object classes). The service then uploads the captured image and all detection metadata to the API server.
 
 
 
@@ -118,9 +171,7 @@ Describe at least one client and one service that could use your Web API. You mu
 </summary>
 
 <bloquote>
-Find at least one API that resembles the functionality provided by yours. Provide a link to the API documentation. Explain in detail the functionality provided by the API. Classify the API according to its type (RPC, CRUD REST, pure REST, hypermedia driven ...) justifying your selection with examples from the API. 
-
-Finally, provide at least one example client that uses this API explaining a bit what it is doing and how it is using the API.
+Find at least one API that resembles the functionality provided by yours. Explain in detail the functionality provided by the API. Classify the API according to its type (RPC, CRUD REST, pure REST, hypermedia driven ...) justifying your selection. Provide at least one example client that uses this API.
 
 The purpose of this task is to get more familiar with what an API is. This will be helpful in describing your own API. Therefore, it is recommended to do this section after you have decided the topic of your project but before writing your API description.
 </bloquote>
@@ -129,26 +180,37 @@ The purpose of this task is to get more familiar with what an API is. This will 
 
 ---
 
+**Frigate NVR API**
+Frigate is an open-source network video recorder (NVR) with real-time object detection capabilities. The Frigate HTTP API provides similar functionality to the EyesEdge API. repository: https://github.com/blakeblackshear/frigate
+
+Functionality provided by Frigate API:
+- Camera configuration and management
+- Event recording and retrieval (motion and object detection events)
+- Recording playback 
+- Object detection with TensorFlow
+- WebRTC & MSE support for low-latency live view
 
 
-:pencil2: *Write your text here*
+The Frigate API can be classified as a CRUD REST API. It provides standard HTTP methods (GET, POST, DELETE) for managing resources. The API uses resource-based URLs such as `/api/events`, `/api/exports`, and `/api/recordings`. Responses are returned in JSON format. The API does not include hypermedia links in responses to guide clients to related resources.
+
+Example client: Home Assistant is a popular home automation platform that integrates with the Frigate API. Home Assistant uses the Frigate API to display camera feeds, show detected objects, trigger automations based on detection events, and manage recordings. The integration allows users to view camera status and events within the Home Assistant dashboard.
 
 ---
 
 # Use of AI
+---
+ <!-- If you have use AI during this deliverable, explain what tool/s you have used and how. -->
+
+No AI tools were used to generate text content in this deliverable. All text was written by the team members. AI (ChatGPT free version) was only used for grammar checking purposes text refinement to ensure clarity and correctness of the written content.
+
 
 ---
 
-:pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
-
----
-
-
-# Resources allocation
+## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-|||| 
+|Overview and API description|Akash Bappy, Taufiq Ahmed, Mesbahul Islam|3 hours| 
+|Main concepts and relations|Akash Bappy, Taufiq Ahmed, Mesbahul Islam|2 hours| 
+|API uses|Akash Bappy, Taufiq Ahmed, Mesbahul Islam|2 hours| 
+|Related work|Akash Bappy, Taufiq Ahmed, Mesbahul Islam|2 hours| 
+|Review and editing|Akash Bappy, Taufiq Ahmed, Mesbahul Islam|3 hours| 
