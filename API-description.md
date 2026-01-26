@@ -60,7 +60,7 @@ A really short version of an overview for the RESTful Web API could be:
 
 ---
 
-The EyesEdge Web API provides a RESTful interface for a motion-detecting security camera system built with edge computing hardware. The API manages security camera data, captured images, motion events, object detections, and alert notifications.
+The EyesEdge Web API is a RESTful API interface for a motion-detecting security camera system built with edge computing hardware. The API is built to manage camera streams, captured images, motion events, object detections, and alert notifications.
 
 The main functionality of this API includes:
 - Managing camera configurations and settings
@@ -69,9 +69,11 @@ The main functionality of this API includes:
 - Storing object detection results from YOLO and COCO dataset analysis
 - Managing alert notifications for motion events
 
-The API serves as the central data storage and interface component in a larger security monitoring architecture. An edge computer with an attached camera performs real-time motion detection and object recognition. When motion is detected, the edge computer captures images and sends detection data to this API via POST requests. A client application then retrieves this data via GET requests to display live and historical footage to users.
+An edge computer with an attached camera performs real-time motion detection and object recognition. When motion is detected, the edge computer captures images and sends detection data to this API via POST requests. A client application then retrieves this data via GET requests to display live and historical footage to users.
 
-The API uses persistent storage with SQLite or JSON for data management. It exposes the following main resources: `/cameras`, `/images`, `/motions`, `/detections`, and `/alerts`. Each resource supports standard CRUD operations for creating, reading, updating, and deleting data.
+The API could serve as the camera management service and central data storage in a larger security monitoring architecture. For example, as a part of an Intelligent Home Security Platform where there will be home automation controllers, notification services and analytics services which will use this api to get necessary data. 
+
+The API uses persistent storage with SQLite or JSON for data management and local storage for images. It exposes the main resources through the following endpoints with related parameters (not decided yet): `/cameras`, `/images`, `/motions`, `/detections`, and `/alerts`. Each resource supports standard CRUD operations for creating, reading, updating, and deleting data.
 
 ---
 
@@ -151,16 +153,19 @@ The client application is a web-based interface that allows users to monitor the
 
 The client provides a 5-tab GUI interface with the following sections: Liveview for real-time monitoring, Playback for historical footage review, Logs for system events and motion history, Analytics for detection statistics and reports, and Settings for camera configuration.
 
-**Auxiliary Service (Edge Computer)**
+**Home Automation Controller Service**
 
-The auxiliary service runs continuously on an edge computer connected to the physical camera hardware. This service uses the API to:
-- Register new cameras via POST `/cameras`
-- Upload captured images when motion is detected via POST `/images`
-- Create motion event records with timestamps via POST `/motions`
-- Send object detection results (class names and confidence scores from YOLO analysis) via POST `/detections`
-- Trigger alerts based on configured rules via POST `/alerts`
+The home automation controller could be an automated service that coordinates different responses across multiple smart home devices based on the data retreived from camera detection events. This service could use the API to:
 
-The edge computer performs real-time motion detection using computer vision. When motion is detected, it runs object detection using the YOLO model with the COCO dataset (80 object classes). The service then uploads the captured image and all detection metadata to the API server.
+- Check for recent motion events using GET `/motions?timestamp=last_checked`
+- Get object detection data using GET `/detections`
+- Fetch camera status and configuration via GET /`cameras/{camera_id}`
+- Query triggered alerts via GET `/alerts?status=active`
+- Create custom alert rules via POST `/alerts`
+
+For example, when a person is detected at the front door camera between 6 PM and 6 AM (retrieved via GET /detections?class=person&camera=front_door), it automatically turns on exterior lights.
+
+
 
 
 
