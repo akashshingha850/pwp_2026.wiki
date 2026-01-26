@@ -184,9 +184,10 @@ The purpose of this task is to get more familiar with what an API is. This will 
 Frigate is an open-source network video recorder (NVR) with real-time object detection capabilities. The Frigate HTTP API provides similar functionality to the EyesEdge API. repository: https://github.com/blakeblackshear/frigate
 
 Functionality provided by Frigate API:
-- Camera configuration and management
-- Event recording and retrieval (motion and object detection events)
-- Recording playback 
+- Tight integration with Home Assistant
+- Designed to minimize resource use and maximize performance by only looking for objects when and where it is necessary
+- Leverages multiprocessing heavily with an emphasis on realtime 
+- 24/7 recording
 - Object detection with TensorFlow
 - WebRTC & MSE support for low-latency live view
 
