@@ -112,7 +112,7 @@ The EyesEdge API is built around the following main concepts:
 
 **Detection**: Represents an object detected within a captured image using YOLO with the COCO dataset. Each detection includes the object class name (from 80 COCO classes) and a confidence score. Multiple detections can be associated with a single motion event or image.
 
-**Alert**: Represents a notification triggered by motion or detection events. Alerts are created based on configured rules and can notify users of activity. Each alert is linked to a motion event.
+**Alert**: Represents a notification triggered by detection events. Alerts are created based on configured rules and can notify users of activity. Each alert is linked to a detection event.
 
 **Relations**:
 - A camera has zero or more images
@@ -124,6 +124,10 @@ The EyesEdge API is built around the following main concepts:
 - An image belongs to one camera
 - An image may be associated with one motion event
 - A detection belongs to one motion event or image
+
+**Diagram**
+
+![Entity Relations](./uploads/Entity%20relation.png)
 
 ---
 
