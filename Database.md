@@ -138,6 +138,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 ##  <mark> Database Relationships Diagram
 
+<iframe width="100%" height="500px" allowtransparency="true" allowfullscreen="true" scrolling="no" title="{{ $t('sharable_link.embedded_db_designer_iframe') }}" frameborder="0" src='https://erd.dbdesigner.net/designer/schema/1770644290-eyesedge?embed=true'></iframe> 
 
 ```
 ┌─────────────────┐       ┌─────────────────┐       ┌─────────────────┐
