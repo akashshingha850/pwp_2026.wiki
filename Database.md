@@ -137,8 +137,9 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 |delivered|BooleanField|True/False|Whether alert has been delivered|Default: False| |
 
 ##  <mark> Database Relationships Diagram
+<!-- https://dbdesigner.page.link/vY7VkvyUHoMXMyJd9  -->
 
-<iframe width="100%" height="500px" allowtransparency="true" allowfullscreen="true" scrolling="no" title="{{ $t('sharable_link.embedded_db_designer_iframe') }}" frameborder="0" src='https://erd.dbdesigner.net/designer/schema/1770644290-eyesedge?embed=true'></iframe> 
+![Database Diagram](uploads/database_diagram.png)
 
 ```
 ┌─────────────────┐       ┌─────────────────┐       ┌─────────────────┐
@@ -148,8 +149,8 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 │ • address       │       │ • camera_id(FK) │       │ • camera_id(FK) │
 │ • resolution    │       │ • timestamp     │       │ • motion_id(FK) │
 │ • fps           │       │ • duration      │       │ • filepath      │
-│ • sensitivity   │       │ • created_at    │       │ • filesize      │
-│ • status        │       │ • threshold     │       │ • created_at    │
+│ • status	      │       │ • created_at    │       │ • filesize      │
+│ •               │       │ • threshold     │       │ • created_at    │
 └─────────────────┘       └─────────────────┘       └─────────────────┘
          │                          │                          │
          │                          │                          │
