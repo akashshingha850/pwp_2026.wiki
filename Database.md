@@ -77,16 +77,103 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 ---
 
-:pencil2: *The table can have the following structure*
+## EyesEdge Database Models
+
+### Camera Model
+**Description**: Stores configuration and settings for physical security cameras in the monitoring system.
 
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
-||||||| 
-||||||| 
-||||||| 
+|id|Integer|Auto increment, Primary Key|Auto-generated unique identifier|Primary Key, Auto-generated| |
+|address|URLField|Must be valid URL, unique|Network address of the camera|Unique, Required| |
+|resolution|CharField|Max 15 chars, choices: "1280x720", "1920x1080"|Camera resolution setting|Required, Choices limited| |
+|fps|PositiveIntegerField|Must be positive|Frame rate per second|Default: 25| |
+|status|CharField|Max 20 chars|Current status of camera|Default: "active"| |
 
-:pencil2: *Do not forget to include a diagram presenting the relations*
+### MotionEvent Model
+**Description**: Records motion detection events triggered by cameras with timing and threshold information.
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|id|Integer|Auto increment, Primary Key|Auto-generated unique identifier|Primary Key, Auto-generated| |
+|camera|ForeignKey|Must reference existing Camera|Camera that detected the motion|Required|FK to Camera.id|
+|timestamp|DateTimeField|Auto-generated|When motion was detected|Auto-generated on create| |
+|created_at|DateTimeField|Auto-generated|Record creation timestamp|Auto-generated on create| |
+|threshold|FloatField|Must be float |Sensitivity threshold used|Default: 0.25| |
+
+### Image Model
+**Description**: Stores captured images from cameras during motion events with metadata and file information.
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|id|Integer|Auto increment, Primary Key|Auto-generated unique identifier|Primary Key, Auto-generated| |
+|camera|ForeignKey|Must reference existing Camera|Camera that captured the image|Required|FK to Camera.id|
+|motion_event|ForeignKey|Must reference existing MotionEvent|Associated motion detection event|Required|FK to MotionEvent.id|
+|filepath|URLField|Must be valid URL|Path/URL to the image file|Required| |
+|filesize|PositiveIntegerField|Must be positive or <mark>null|Size of image file in bytes|Optional, <mark>Nullable| |
+|created_at|DateTimeField|Auto-generated|Image capture timestamp|Auto-generated on create| |
+
+### Detection Model
+**Description**: Stores object detection results from YOLO analysis performed on images, including detected object classes and confidence scores.
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|id|Integer|Auto increment, Primary Key|Auto-generated unique identifier|Primary Key, Auto-generated| |
+|motion_event|ForeignKey|Must reference MotionEvent or null|Associated motion event|Optional, Nullable|FK to MotionEvent.id|
+|image|ForeignKey|Must reference Image or null|Image where object was detected|Optional, Nullable|FK to Image.id|
+|object_class|CharField|Max 100 chars|Name of detected object class (COCO dataset)|Required| |
+|confidence|FloatField|Must be float 0.0-1.0|Detection confidence score|Required| |
+|created_at|DateTimeField|Auto-generated|Detection analysis timestamp|Auto-generated on create| |
+
+### Alert Model
+**Description**: Manages notifications and alerts triggered by object detections, tracking delivery status and messages.
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|id|Integer|Auto increment, Primary Key|Auto-generated unique identifier|Primary Key, Auto-generated| |
+|detection|ForeignKey|Must reference existing Detection|Detection that triggered the alert|Required|FK to Detection.id|
+|message|CharField|Max 255 chars|Alert message content|Required| |
+|created_at|DateTimeField|Auto-generated|Alert creation timestamp|Auto-generated on create| |
+|delivered|BooleanField|True/False|Whether alert has been delivered|Default: False| |
+
+##  <mark> Database Relationships Diagram
+
+
+```
+┌─────────────────┐       ┌─────────────────┐       ┌─────────────────┐
+│     Camera      │──────▶│   MotionEvent   │──────▶│     Image       │
+│                 │       │                 │       │                 │
+│ • id (PK)       │       │ • id (PK)       │       │ • id (PK)       │
+│ • address       │       │ • camera_id(FK) │       │ • camera_id(FK) │
+│ • resolution    │       │ • timestamp     │       │ • motion_id(FK) │
+│ • fps           │       │ • duration      │       │ • filepath      │
+│ • sensitivity   │       │ • created_at    │       │ • filesize      │
+│ • status        │       │ • threshold     │       │ • created_at    │
+└─────────────────┘       └─────────────────┘       └─────────────────┘
+         │                          │                          │
+         │                          │                          │
+         └──────────────────────────┼──────────────────────────┘
+                                    │
+                                    ▼
+                           ┌─────────────────┐       ┌─────────────────┐
+                           │   Detection     │──────▶│     Alert       │
+                           │                 │       │                 │
+                           │ • id (PK)       │       │ • id (PK)       │
+                           │ • motion_id(FK) │       │ • detection(FK) │
+                           │ • image_id (FK) │       │ • message       │
+                           │ • object_class  │       │ • created_at    │
+                           │ • confidence    │       │ • delivered     │
+                           │ • created_at    │       │                 │
+                           └─────────────────┘       └─────────────────┘
+```
+
+**Relationship Types:**
+- Camera -> MotionEvent (1:N)
+- Camera -> Image (1:N)  
+- MotionEvent -> Image (1:N)
+- <mark>MotionEvent -> Detection (1:N) [Optional]
+- Image -> Detection (1:N) [Optional]
+- Detection -> Alert (1:N)
 
 ---
 
@@ -120,23 +207,92 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 ---
 
-:pencil2: *You do not need to write anything in this section, just complete the implementation.*
+## <mark>Database Implementation
+
+### Technology Stack
+- **Database**: SQLite3 (development)
+- **ORM Framework**: Django ORM (Django 5.2.11)
+- **Programming Language**: Python 3.x
+- **Database Location**: `/api/db.sqlite3`
+
+### Dependencies
+The following packages are required (defined in `api/requirements.txt`):
+```
+asgiref==3.11.1
+Django==5.2.11
+djangorestframework==3.16.1
+sqlparse==0.5.5
+typing_extensions==4.15.0
+```
+
+### Database Setup Instructions
+
+1. **Install Dependencies**
+   ```bash
+   cd api/
+   pip install -r requirements.txt
+   ```
+
+2. **Database Migration**
+   ```bash
+   python manage.py makemigrations
+   python manage.py migrate
+   ```
+
+3. **Create Superuser (Optional)**
+   ```bash
+   python manage.py createsuperuser
+   ```
+
+4. **Populate Database (if needed)**
+   ```bash
+   python manage.py shell
+   # Use Django ORM to create sample data
+   ```
+
+### ORM Models Structure
+
+The database is implemented using Django Models in the following apps:
+
+- **`cameras/models.py`** - Camera model with resolution choices and configuration
+- **`motions/models.py`** - MotionEvent model for motion detection tracking  
+- **`images/models.py`** - Image model for captured photographs
+- **`detections/models.py`** - Detection model for YOLO object recognition results
+- **`alerts/models.py`** - Alert model for notification management
+
+### Key Implementation Features
+
+1. **Cascading Deletes**: All foreign key relationships use `CASCADE` to maintain referential integrity
+2. **Auto Timestamps**: `created_at` fields automatically track record creation time
+3. **Validation**: Built-in Django field validation for URLs, positive integers, and choices
+4. **Related Names**: Meaningful reverse relationship names for efficient querying
+5. **String Representations**: Custom `__str__` methods for readable object representation
+
+### Database File
+- Location: `api/db.sqlite3`
+- Type: SQLite3 database file
+- Contains: All table structures and populated data for testing
 
 ---
 
-# Use of AI
+# <mark>Use of AI
 
----
+**AI Tools Used**: GitHub Copilot
 
-:pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
+**Usage Description**: 
+- AI was used to assist in generating Django model code based on the database design specifications. It provided suggestions for field types, relationships, and validation based on the requirements outlined in the documentation.
+- AI also helped in writing migration commands and providing boilerplate code for model definitions, which accelerated the development process.
+- AI suggestions were reviewed and modified as needed to ensure they fit the specific requirements of the project and adhered to Django best practices.
+
+The AI assistance helped accelerate development while maintaining code quality and following Django conventions. All generated code was reviewed and tested to ensure proper functionality and security.
 
 ---
 
 # Resources allocation 
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-|||| 
+|Database design and modeling|Akash Bappy, Taufiq Ahmed, Mesbahul Islam|~4 hours|
+|Django model implementation|Akash Bappy, Taufiq Ahmed, Mesbahul Islam|~6 hours| 
+|Database migration and setup|Akash Bappy, Mesbahul Islam|~2 hours|
+|Documentation and diagrams|Akash Bappy, Taufiq Ahmed|~3 hours|
+|Testing and validation|Taufiq Ahmed, Mesbahul Islam|~2 hours| 
