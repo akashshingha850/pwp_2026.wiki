@@ -158,7 +158,7 @@ The client application is a web-based interface that allows users to monitor the
 The client provides a 5-tab GUI interface with the following sections: Liveview for real-time monitoring, Playback for historical footage review, Logs for system events and motion history, Analytics for detection statistics and reports, and Settings for camera configuration.
 
 
-<!-- **Home Automation Controller Service**
+**Home Automation Controller Service**
 The home automation controller could be an automated service that coordinates different responses across multiple smart home devices based on the data retreived from camera detection events. This service could use the API to:
 
 - Check for recent motion events using GET `/motions?timestamp=last_checked`
@@ -167,7 +167,7 @@ The home automation controller could be an automated service that coordinates di
 - Query triggered alerts via GET `/alerts?status=active`
 - Create custom alert rules via POST `/alerts`
 
-For example, when a person is detected at the front door camera between 6 PM and 6 AM (retrieved via GET /detections?class=person&camera=front_door), it automatically turns on exterior lights. -->
+For example, when a person is detected at the front door camera between 6 PM and 6 AM (retrieved via GET /detections?class=person&camera=front_door), it automatically send a notification to the owner.
 
 
 
