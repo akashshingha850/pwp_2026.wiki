@@ -84,59 +84,60 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|id|Integer|Auto increment, Primary Key|Auto-generated unique identifier|Primary Key, Auto-generated| |
-|address|URLField|Must be valid URL, unique|Network address of the camera|Unique, Required| |
-|resolution|CharField|Max 15 chars, choices: "1280x720", "1920x1080"|Camera resolution setting|Required, Choices limited| |
-|fps|PositiveIntegerField|Must be positive|Frame rate per second|Default: 25| |
-|status|CharField|Max 20 chars|Current status of camera|Default: "active"| |
+|id|INT|Auto increment, Primary Key|Auto-generated unique identifier|Primary Key, Auto-generated| |
+|address|VARCHAR(255)|Must be valid URL, unique|Network address of the camera|Unique, Required| |
+|resolution|VARCHAR(15)|Values: "1280x720", "1920x1080", "3840x2160"|Camera resolution setting|Required, Choices limited| |
+|fps|INT|Must be positive|Frame rate per second|Default: 25| |
+|status|VARCHAR(20)|Max 20 chars|Current status of camera|Default: "active"| |
 
 ### MotionEvent Model
 **Description**: Records motion detection events triggered by cameras with timing and threshold information.
 
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|id|Integer|Auto increment, Primary Key|Auto-generated unique identifier|Primary Key, Auto-generated| |
-|camera|ForeignKey|Must reference existing Camera|Camera that detected the motion|Required|FK to Camera.id|
-|timestamp|DateTimeField|Auto-generated|When motion was detected|Auto-generated on create| |
-|created_at|DateTimeField|Auto-generated|Record creation timestamp|Auto-generated on create| |
-|threshold|FloatField|Must be float |Sensitivity threshold used|Default: 0.25| |
+|id|INT|Auto increment, Primary Key|Auto-generated unique identifier|Primary Key, Auto-generated| |
+|camera_id|INT|Must reference existing Camera|Camera that detected the motion|Required, Foreign Key|FK to Camera.id|
+|timestamp|DATETIME|Auto-generated|When motion was detected|Auto-generated on create| |
+|duration|FLOAT|Must be positive|Duration of motion event in seconds|Required| |
+|created_at|DATETIME|Auto-generated|Record creation timestamp|Auto-generated on create| |
+|threshold|FLOAT|Numeric value|Sensitivity threshold used|Default: 0.25| |
 
 ### Image Model
 **Description**: Stores captured images from cameras during motion events with metadata and file information.
 
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|id|Integer|Auto increment, Primary Key|Auto-generated unique identifier|Primary Key, Auto-generated| |
-|camera|ForeignKey|Must reference existing Camera|Camera that captured the image|Required|FK to Camera.id|
-|motion_event|ForeignKey|Must reference existing MotionEvent|Associated motion detection event|Required|FK to MotionEvent.id|
-|filepath|URLField|Must be valid URL|Path/URL to the image file|Required| |
-|filesize|PositiveIntegerField|Must be positive or <mark>null|Size of image file in bytes|Optional, <mark>Nullable| |
-|created_at|DateTimeField|Auto-generated|Image capture timestamp|Auto-generated on create| |
+|id|INT|Auto increment, Primary Key|Auto-generated unique identifier|Primary Key, Auto-generated| |
+|camera_id|INT|Must reference existing Camera|Camera that captured the image|Required, Foreign Key|FK to Camera.id|
+|motion_event_id|INT|Must reference existing MotionEvent|Associated motion detection event|Required, Foreign Key|FK to MotionEvent.id|
+|filepath|VARCHAR(255)|Valid file path or URL|Path/URL to the image file|Required| |
+|filesize|INT|Must be positive or null|Size of image file in bytes|Optional, Nullable| |
+|created_at|DATETIME|Auto-generated|Image capture timestamp|Auto-generated on create| |
 
 ### Detection Model
 **Description**: Stores object detection results from YOLO analysis performed on images, including detected object classes and confidence scores.
 
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|id|Integer|Auto increment, Primary Key|Auto-generated unique identifier|Primary Key, Auto-generated| |
-|motion_event|ForeignKey|Must reference MotionEvent or null|Associated motion event|Optional, Nullable|FK to MotionEvent.id|
-|image|ForeignKey|Must reference Image or null|Image where object was detected|Optional, Nullable|FK to Image.id|
-|object_class|CharField|Max 100 chars|Name of detected object class (COCO dataset)|Required| |
-|confidence|FloatField|Must be float 0.0-1.0|Detection confidence score|Required| |
-|created_at|DateTimeField|Auto-generated|Detection analysis timestamp|Auto-generated on create| |
+|id|INT|Auto increment, Primary Key|Auto-generated unique identifier|Primary Key, Auto-generated| |
+|motion_event_id|INT|Must reference MotionEvent or null|Associated motion event|Optional, Nullable, Foreign Key|FK to MotionEvent.id|
+|image_id|INT|Must reference Image or null|Image where object was detected|Optional, Nullable, Foreign Key|FK to Image.id|
+|object_class|VARCHAR(100)|Max 100 chars|Name of detected object class (COCO dataset)|Required| |
+|confidence|FLOAT|Range 0.0-1.0|Detection confidence score|Required| |
+|created_at|DATETIME|Auto-generated|Detection analysis timestamp|Auto-generated on create| |
 
 ### Alert Model
 **Description**: Manages notifications and alerts triggered by object detections, tracking delivery status and messages.
 
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|id|Integer|Auto increment, Primary Key|Auto-generated unique identifier|Primary Key, Auto-generated| |
-|detection|ForeignKey|Must reference existing Detection|Detection that triggered the alert|Required|FK to Detection.id|
-|message|CharField|Max 255 chars|Alert message content|Required| |
-|created_at|DateTimeField|Auto-generated|Alert creation timestamp|Auto-generated on create| |
-|delivered|BooleanField|True/False|Whether alert has been delivered|Default: False| |
+|id|INT|Auto increment, Primary Key|Auto-generated unique identifier|Primary Key, Auto-generated| |
+|detection_id|INT|Must reference existing Detection|Detection that triggered the alert|Required, Foreign Key|FK to Detection.id|
+|message|VARCHAR(255)|Max 255 chars|Alert message content|Required| |
+|created_at|DATETIME|Auto-generated|Alert creation timestamp|Auto-generated on create| |
+|delivered|BOOLEAN|True/False|Whether alert has been delivered|Default: False| |
 
-##  <mark> Database Relationships Diagram
+##  Database Relationships Diagram
 <!-- https://dbdesigner.page.link/vY7VkvyUHoMXMyJd9  -->
 
 ![Database Diagram](uploads/database_diagram.png)
@@ -173,7 +174,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 - Camera -> MotionEvent (1:N)
 - Camera -> Image (1:N)  
 - MotionEvent -> Image (1:N)
-- <mark>MotionEvent -> Detection (1:N) [Optional]
+- MotionEvent -> Detection (1:N) [Optional]
 - Image -> Detection (1:N) [Optional]
 - Detection -> Alert (1:N)
 
@@ -209,11 +210,11 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 ---
 
-## <mark>Database Implementation
+## Database Implementation
 
 ### Technology Stack
 - **Database**: SQLite3 (development)
-- **ORM Framework**: Django ORM (Django 5.2.11)
+- **ORM Framework**: Django ORM (Django 6.0.2)
 - **Programming Language**: Python 3.x
 - **Database Location**: `/api/db.sqlite3`
 
@@ -221,7 +222,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 The following packages are required (defined in `api/requirements.txt`):
 ```
 asgiref==3.11.1
-Django==5.2.11
+Django==6.0.2
 djangorestframework==3.16.1
 sqlparse==0.5.5
 typing_extensions==4.15.0
@@ -241,17 +242,6 @@ typing_extensions==4.15.0
    python manage.py migrate
    ```
 
-3. **Create Superuser (Optional)**
-   ```bash
-   python manage.py createsuperuser
-   ```
-
-4. **Populate Database (if needed)**
-   ```bash
-   python manage.py shell
-   # Use Django ORM to create sample data
-   ```
-
 ### ORM Models Structure
 
 The database is implemented using Django Models in the following apps:
@@ -264,26 +254,20 @@ The database is implemented using Django Models in the following apps:
 
 ### Key Implementation Features
 
-1. **Cascading Deletes**: All foreign key relationships use `CASCADE` to maintain referential integrity
+1. **Cascading Deletes**: All foreign key relationships use `CASCADE`
 2. **Auto Timestamps**: `created_at` fields automatically track record creation time
-3. **Validation**: Built-in Django field validation for URLs, positive integers, and choices
+3. **Validation**: Built-in Django field validation for URLs, positive integers, max and min values and choices
 4. **Related Names**: Meaningful reverse relationship names for efficient querying
 5. **String Representations**: Custom `__str__` methods for readable object representation
 
-### Database File
-- Location: `api/db.sqlite3`
-- Type: SQLite3 database file
-- Contains: All table structures and populated data for testing
-
 ---
 
-# <mark>Use of AI
+# Use of AI
 
-**AI Tools Used**: GitHub Copilot
+**AI Tools Used**: GitHub Copilot (free)
 
 **Usage Description**: 
-- AI was used to assist in generating Django model code based on the database design specifications. It provided suggestions for field types, relationships, and validation based on the requirements outlined in the documentation.
-- AI also helped in writing migration commands and providing boilerplate code for model definitions, which accelerated the development process.
+- AI helped in creating the final script for `0002_seed_example_data.py` to create dummy data for the database
 - AI suggestions were reviewed and modified as needed to ensure they fit the specific requirements of the project and adhered to Django best practices.
 
 The AI assistance helped accelerate development while maintaining code quality and following Django conventions. All generated code was reviewed and tested to ensure proper functionality and security.
