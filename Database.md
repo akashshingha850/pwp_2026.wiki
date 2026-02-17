@@ -98,9 +98,9 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 |id|INT|Auto increment, Primary Key|Auto-generated unique identifier|Primary Key, Auto-generated| |
 |camera_id|INT|Must reference existing Camera|Camera that detected the motion|Required, Foreign Key|FK to Camera.id|
 |timestamp|DATETIME|Auto-generated|When motion was detected|Auto-generated on create| |
-|duration|FLOAT|Must be positive|Duration of motion event in seconds|Required| |
 |created_at|DATETIME|Auto-generated|Record creation timestamp|Auto-generated on create| |
 |threshold|FLOAT|Numeric value|Sensitivity threshold used|Default: 0.25| |
+<!-- |duration|FLOAT|Must be positive|Duration of motion event in seconds|Required| | -->
 
 ### Image Model
 **Description**: Stores captured images from cameras during motion events with metadata and file information.
@@ -108,11 +108,11 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |id|INT|Auto increment, Primary Key|Auto-generated unique identifier|Primary Key, Auto-generated| |
-|camera_id|INT|Must reference existing Camera|Camera that captured the image|Required, Foreign Key|FK to Camera.id|
 |motion_event_id|INT|Must reference existing MotionEvent|Associated motion detection event|Required, Foreign Key|FK to MotionEvent.id|
 |filepath|VARCHAR(255)|Valid file path or URL|Path/URL to the image file|Required| |
 |filesize|INT|Must be positive or null|Size of image file in bytes|Optional, Nullable| |
 |created_at|DATETIME|Auto-generated|Image capture timestamp|Auto-generated on create| |
+<!-- |camera_id|INT|Must reference existing Camera|Camera that captured the image|Required, Foreign Key|FK to Camera.id| -->
 
 ### Detection Model
 **Description**: Stores object detection results from YOLO analysis performed on images, including detected object classes and confidence scores.
@@ -120,11 +120,11 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Relations**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |id|INT|Auto increment, Primary Key|Auto-generated unique identifier|Primary Key, Auto-generated| |
-|motion_event_id|INT|Must reference MotionEvent or null|Associated motion event|Optional, Nullable, Foreign Key|FK to MotionEvent.id|
 |image_id|INT|Must reference Image or null|Image where object was detected|Optional, Nullable, Foreign Key|FK to Image.id|
 |object_class|VARCHAR(100)|Max 100 chars|Name of detected object class (COCO dataset)|Required| |
 |confidence|FLOAT|Range 0.0-1.0|Detection confidence score|Required| |
 |created_at|DATETIME|Auto-generated|Detection analysis timestamp|Auto-generated on create| |
+<!-- |motion_event_id|INT|Must reference MotionEvent or null|Associated motion event|Optional, Nullable, Foreign Key|FK to MotionEvent.id| -->
 
 ### Alert Model
 **Description**: Manages notifications and alerts triggered by object detections, tracking delivery status and messages.
@@ -141,7 +141,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 <!-- https://dbdesigner.page.link/vY7VkvyUHoMXMyJd9  -->
 
 ![Database Diagram](uploads/database_diagram.png)
-
+<!-- 
 ```
 ┌─────────────────┐       ┌─────────────────┐       ┌─────────────────┐
 │     Camera      │──────▶│   MotionEvent   │──────▶│     Image       │
@@ -168,7 +168,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
                            │ • confidence    │       │ • delivered     │
                            │ • created_at    │       │                 │
                            └─────────────────┘       └─────────────────┘
-```
+``` -->
 
 **Relationship Types:**
 - Camera -> MotionEvent (1:N)
