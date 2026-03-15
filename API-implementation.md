@@ -139,12 +139,13 @@ In this section it is your responsibility that your API handles requests correct
 </details>
 
 ---
-<mark>Functional tests revealed several issues during development:</mark>
+<mark>Functional tests helped verify and harden request validation and endpoint behavior:</mark>
 
-- **Invalid URL accepted by DRF but rejected by JSON Schema**: The `address` field on `Camera` and the `filepath` field on `Image` both use Django's `URLField`, which has lenient validation. Adding `"format": "uri"` to the JSON schema (validated with `jsonschema`'s `FormatChecker`) caught malformed URLs that DRF would otherwise silently accept.
-- **Stale foreign key IDs in POST requests**: Tests that sent non-existent `camera` or `motion_event` IDs (e.g. `camera: 9999`) initially returned a 500 error because the FK constraint check was not being surfaced correctly. DRF's relational field validation now returns a proper `400 Bad Request`.
-- **Unintended extra properties accepted**: Before `"additionalProperties": false` was added to the schemas, payloads with unknown fields were silently ignored rather than rejected. Tests that sent bogus extra keys confirmed this was fixed once the schema constraint was in place.
-- **Partial update (PATCH) requiring all fields**: Early schema definitions had all fields in `required` regardless of the `partial` flag, so PATCH requests always failed validation. The `_json_schema(partial=False)` helper was introduced to omit `required` for partial updates.
+- **Strict URI validation at serializer layer**: Tests with malformed URLs (e.g. "not-a-valid-url") confirmed that schema validation using jsonschema + FormatChecker rejects invalid address and filepath values with `400 Bad Request`.
+- **Invalid foreign key references return proper client errors**: Posting non-existent IDs (e.g. camera: 9999, motion_event: 9999) was tested and correctly returns `400 Bad Request`.
+- **Anonymous access is blocked on all API resources**: Dedicated authentication tests in `cameras/tests.py`, `motions/tests.py`, and `images/tests.py` verify that unauthenticated requests are rejected (401/403) while authenticated requests succeed.
+- **Nested relation endpoints were validated**: Tests confirm /api/cameras/`<id>`/images/ and /api/motions/`<id>`/images/ return relation-scoped lists correctly.
+- **CRUD response codes are consistent**: Functional tests verify standard status codes across resources (200, 201, 204, 400, 404).
 
 ---
 
@@ -163,19 +164,20 @@ Explain briefly how your API meets REST principles. Focus specially in presentin
 
 ---
 
-The EyesEdge API adheres to the four core REST principles as follows:
+The EyesEdge API follows the four core REST principles as follows:
 
-**Addressability** — Every resource has a unique, stable URL. Cameras are identified by `/api/cameras/<id>/`, motion events by `/api/motions/<id>/`, and images by `/api/images/<id>/`. Sub-resources such as images belonging to a specific camera are accessible at a nested path, e.g. `/api/cameras/<id>/images/`, without introducing ambiguity.
+**Addressability** - Every resource has a unique, stable URL. Cameras are identified by `/api/cameras/<id>/`, motion events by `/api/motions/<id>/`, and images by `/api/images/<id>/`. Sub-resources such as images belonging to a specific camera are accessible at a nested path, e.g. `/api/cameras/<id>/images/`, without introducing ambiguity.
 
-**Uniform Interface** — HTTP methods map directly to CRUD operations and are consistent across all resources:
+**Uniform Interface** - HTTP methods map directly to CRUD operations and are consistent across resources:
 - `GET /api/cameras/` returns a list; `GET /api/cameras/1/` returns a single resource.
 - `POST /api/cameras/` creates a new camera with the JSON body supplying the data.
 - `PUT /api/cameras/1/` replaces a camera's fields entirely; `PATCH /api/cameras/1/` applies a partial update.
 - `DELETE /api/cameras/1/` removes the resource and returns `204 No Content`.
+- Collection endpoints support query-parameter filtering (via `DjangoFilterBackend`), e.g. `GET /api/cameras/?status=active`.
 
-**Statelessness** — The server holds no session state between requests. Each HTTP request is self-contained: all information needed to process it (resource identifier in the URL, data in the body, content negotiation in headers) is supplied by the client. Django REST Framework's default renderer/parser chain fulfils this requirement.
+**Statelessness** - Resource operations are stateless at the endpoint level: each request targets a concrete URI and carries its own method, headers, and body. The current implementation uses DRF `SessionAuthentication` for access control, so authenticated clients must provide valid session credentials per request.
 
-**Connectedness** — Resources reference each other through IDs that clients can use to construct related URLs. For example, an `Image` response includes a `camera` field (the camera's ID) and a `motion_event` field (the motion event's ID). A client can follow these to `GET /api/cameras/<camera>/` or `GET /api/motions/<motion_event>/`. The nested routes (`/api/cameras/<id>/motions/`, `/api/cameras/<id>/images/`, `/api/motions/<id>/images/`) make traversal of the resource graph explicit in the URL structure.
+**Connectedness** - Resources reference each other through IDs that clients can use to construct related URLs. For example, an `Image` response includes a `camera` field (the camera's ID) and a `motion_event` field (the motion event's ID). A client can follow these to `GET /api/cameras/<camera>/` or `GET /api/motions/<motion_event>/`. The nested routes (`/api/cameras/<id>/motions/`, `/api/cameras/<id>/images/`, `/api/motions/<id>/images/`) make traversal of the resource graph explicit in the URL structure.
 
 ---
 
@@ -208,7 +210,7 @@ All detail-route URL parameters use the `<int:pk>` converter in every app (`came
 
 Using `pk` (primary key) as the converting property is the natural choice for Django models because it maps directly to the database row identifier and avoids exposing implementation-specific natural keys (like a camera's URL address, which could contain special characters and would require additional URL encoding).
 
-The main trade-off is that integer primary keys expose the sequential nature of the database (IDs are enumerable). For this use-case — a local security camera system without public access — this is acceptable. An alternative such as UUID-based slugs would be considered if authentication and public access were added.
+The main trade-off is that integer primary keys expose the sequential nature of the database (IDs are enumerable). For this use-case - a local security camera system without public access - this is acceptable. An alternative such as UUID-based slugs would be considered if authentication and public access were added.
 
 ---
 
@@ -230,7 +232,7 @@ All three serializers (`CameraSerializer`, `MotionEventSerializer`, `ImageSerial
 Key decisions per field type:
 
 - **URI fields** (`address` on Camera, `filepath` on Image): `"format": "uri"` with `FormatChecker` is used instead of relying solely on DRF's `URLField`. This ensures strict RFC-3986 compliance at the schema layer before the model layer is reached.
-- **Enum fields** (`resolution`, `status` on Camera): `"enum": [...]` lists the exact allowed values mirroring the model's `choices`. This is preferred over a regex because the set of valid values is small and well-defined, and an enum produces a clear error message.
+- **Enum fields** (`resolution`, `status` on Camera): `"enum": [...]` lists the exact allowed values mirroring the model's `choices`.
 - **Numeric range fields** (`fps`, `duration`, `threshold`, `filesize`): `"minimum"` (and `"maximum"` for `threshold`) bounds are added to catch logically invalid values (e.g. negative frame rates) before the database constraint is hit.
 - **Foreign key fields** (`camera`, `motion_event`): validated as `"type": "integer", "minimum": 1` to reject zero or negative IDs early.
 - **`additionalProperties: false`**: applied on all schemas to reject payloads with unexpected keys, preventing silent data loss from typos in field names.
@@ -251,14 +253,19 @@ Explain your caching decisions here. Include an explanation for every GET method
 
 ---
 
-Server-side caching has not been implemented in this iteration. The API is designed for a local network security camera system with a small, bounded dataset (cameras, motion events, images). The expected request volume does not justify caching overhead at this stage.
+Server-side caching is partially implemented.
 
 For each GET endpoint, caching was considered as follows:
 
-- `GET /api/cameras/` and `GET /api/cameras/<id>/`: Camera configurations change infrequently but invalidation would need to trigger on any PUT/PATCH/DELETE. Caching deferred to a future iteration.
-- `GET /api/motions/` and `GET /api/motions/<id>/`: Motion events are append-only in normal operation but can be updated. Short-lived caching (e.g. 30 seconds) could help if query volume increases.
-- `GET /api/images/` and `GET /api/images/<id>/`: Images are also append-only. Caching individual image metadata is feasible but was not prioritised.
-- Nested list endpoints (`/cameras/<id>/motions/`, `/cameras/<id>/images/`, `/motions/<id>/images/`): These are derived views and would require invalidation whenever the child resource changes.
+- `GET /api/images/`: **Cached for 300 seconds** using `@cache_page(300)` on `ImageList`. The cache varies on `Authorization` header (`@vary_on_headers("Authorization")`) so authenticated users do not receive mixed cached responses.
+- `GET /api/images/<id>/`: Not cached.
+- `GET /api/cameras/` and `GET /api/cameras/<id>/`: Not cached.
+- `GET /api/motions/` and `GET /api/motions/<id>/`: Not cached.
+- Nested list endpoints (`/api/cameras/<id>/motions/`, `/api/cameras/<id>/images/`, `/api/motions/<id>/images/`): Not cached.
+
+Manual cache clearing is not implemented in the API code. The current cache backend is Django `LocMemCache`, so entries expire automatically by timeout (300 seconds for `ImageList`).
+
+The reason to not cache the other API endpoints is that `GET /api/cameras/` (and its detail endpoint) is not designed to be read-heavy, and it should not be read-heavy in this system, so caching would add overhead without clear benefit. For motion endpoints (`GET /api/motions/` and `GET /api/motions/<id>/`), serving stale data is not ideal because motion data is time-sensitive. The same freshness preference is applied to nested relation endpoints.
 
 ---
 
@@ -275,11 +282,21 @@ Explain your authentication scheme here. Describe the authentication requirement
 
 ---
 
-Authentication has not been implemented in this iteration. All API endpoints are currently open with no access control. The `api-auth/` route from Django REST Framework's browsable API is registered in the root URL configuration, but no authentication classes or permission classes have been applied to any view.
+Authentication is implemented for all API resources.
 
-Reasoning: The EyesEdge API is intended for a local network deployment where the camera system is operated by a single administrator. In this context, network-level access control (e.g. binding to a private interface) is the primary security boundary.
+- Every API view uses `permission_classes = [permissions.IsAuthenticated]`.
+- Global authentication is configured with DRF `SessionAuthentication` in `eyesedge/settings.py`.
+- Login support for the browsable API is available via `/api-auth/`.
 
-Planned future approach: Token-based authentication (DRF's `TokenAuthentication`) would be the most straightforward extension. API keys (tokens) would be generated per client application (e.g. the edge monitor daemon, the dashboard) and distributed manually by the administrator on first setup. Write operations (POST, PUT, PATCH, DELETE) would require a valid token; read-only GET endpoints could remain open or be restricted depending on privacy requirements.
+Authentication requirements by resource:
+
+- `CameraList`, `CameraDetail`, `CameraMotionsList`, `CameraImagesList`: authentication required.
+- `MotionEventList`, `MotionEventDetail`, `MotionEventImagesList`: authentication required.
+- `ImageList`, `ImageDetail`: authentication required.
+
+Functional tests explicitly verify both anonymous rejection and authenticated success for cameras, motions, and images endpoints.
+
+Future distribution plan for non-session clients: introduce token-based authentication for programmatic clients (e.g. edge daemon/dashboard), issue one token per client, and store/revoke tokens through the admin workflow.
 
 ---
 
