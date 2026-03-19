@@ -36,7 +36,7 @@ You can get a maximum of 21 points after completing this section. More detailed 
 
 # RESTful API implementation
 
-## <mark>List of implemented resources</mark>
+## List of implemented resources
 
 <details>
 <summary>
@@ -139,7 +139,6 @@ In this section it is your responsibility that your API handles requests correct
 </details>
 
 ---
-<mark>Functional tests helped verify and harden request validation and endpoint behavior:</mark>
 
 - **Strict URI validation at serializer layer**: Tests with malformed URLs (e.g. "not-a-valid-url") confirmed that schema validation using jsonschema + FormatChecker rejects invalid address and filepath values with `400 Bad Request`.
 - **Invalid foreign key references return proper client errors**: Posting non-existent IDs (e.g. camera: 9999, motion_event: 9999) was tested and correctly returns `400 Bad Request`.
@@ -149,7 +148,7 @@ In this section it is your responsibility that your API handles requests correct
 
 ---
 
-## <mark>REST conformance</mark>
+## REST conformance
 
 <details>
 <summary>
@@ -181,7 +180,7 @@ The EyesEdge API follows the four core REST principles as follows:
 
 ---
 
-## <mark>Extras</mark>
+## Extras
 
 <details>
 <summary>
@@ -229,9 +228,11 @@ Write a short description of your JSON schemas, including key decision making fo
 
 All three serializers (`CameraSerializer`, `MotionEventSerializer`, `ImageSerializer`) validate incoming payloads against a JSON Schema defined in a static `_json_schema()` method. Validation is performed by the `validate_payload_with_schema` helper in `eyesedge/schema_validation.py` using the `jsonschema` library with `FormatChecker` enabled.
 
+One thing to note, validation performed by `validate()` from DRF serializer is sufficient for field level validation. jsonschema validation has been added for the extra part and is not required to enforce the constraints defined in the model fields. 
+
 Key decisions per field type:
 
-- **URI fields** (`address` on Camera, `filepath` on Image): `"format": "uri"` with `FormatChecker` is used instead of relying solely on DRF's `URLField`. This ensures strict RFC-3986 compliance at the schema layer before the model layer is reached.
+- **URI fields** (`address` on Camera, `filepath` on Image): `"format": "uri"` with `FormatChecker` is used instead of relying solely on DRF's `URLField`. 
 - **Enum fields** (`resolution`, `status` on Camera): `"enum": [...]` lists the exact allowed values mirroring the model's `choices`.
 - **Numeric range fields** (`fps`, `duration`, `threshold`, `filesize`): `"minimum"` (and `"maximum"` for `threshold`) bounds are added to catch logically invalid values (e.g. negative frame rates) before the database constraint is hit.
 - **Foreign key fields** (`camera`, `motion_event`): validated as `"type": "integer", "minimum": 1` to reject zero or negative IDs early.
@@ -300,7 +301,7 @@ Future distribution plan for non-session clients: introduce token-based authenti
 
 ---
 
-# <mark>Use of AI</mark>
+# Use of AI
 
 ---
 
@@ -314,7 +315,7 @@ All generated code was reviewed, corrected where needed, and is clearly integrat
 
 ---
 
-# <mark>Resources allocation</mark>
+# Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
 | API models & serializers |	 | 8h |
