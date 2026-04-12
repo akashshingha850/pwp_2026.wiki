@@ -68,18 +68,435 @@ For all resources you must cover:
 ---
 
 
-API documentation is available at:
+API documentation sources:
 
-- Interactive docs (Swagger UI): `http://86.50.20.115/api/docs/`
-- OpenAPI schema endpoint: `http://86.50.20.115/api/schema/`
-- OpenAPI source file in repository: [openapi.yaml](../openapi.yaml)
+- Interactive docs (Swagger UI): http://86.50.20.115/api/docs/
+- OpenAPI schema endpoint: http://86.50.20.115/api/schema/
+- OpenAPI source file in repository: [openapi.yaml](../api/openapi.yaml)
 
- Covered API resources in documentation:
+### API-wide conventions
 
-- Auth token endpoint
-- Cameras endpoints
-- Motions endpoints
-- Images endpoints
+- Base path: `/api`
+- Authentication: DRF Token authentication (`Authorization: Token <token>`)
+- Request media type (POST/PUT): `application/json`
+- Response media type: `application/json`
+
+Common request headers:
+
+- `Authorization: Token <token>` (required for all endpoints except token creation)
+- `Content-Type: application/json` (required for POST/PUT)
+- `Accept: application/json`
+
+Common response headers:
+
+- `Content-Type: application/json`
+- `Location` on resource creation (`201 Created`)
+
+Common error formats:
+
+- Authentication/permission/not found:
+
+```json
+{
+	"detail": "Not authenticated."
+}
+```
+
+- Validation error:
+
+```json
+{
+	"field_name": [
+		"This field is required."
+	]
+}
+```
+
+### Resource: Authentication token
+
+Endpoint: `/token/`
+
+Methods:
+
+- `POST` obtain auth token
+
+Request headers:
+
+- `Content-Type: application/json`
+- `Accept: application/json`
+
+Request body example:
+
+```json
+{
+	"username": "admin",
+	"password": "secret123"
+}
+```
+
+Success response (`200`):
+
+```json
+{
+	"token": "9944b09199c62bcf9418ad846dd0e4bbdfc6ee4b"
+}
+```
+
+Error conditions:
+
+- `400 Bad Request` invalid payload or credentials
+
+### Resource: Cameras collection
+
+Endpoint: `/cameras/`
+
+Methods:
+
+- `GET` list cameras
+- `POST` create camera
+
+Supported query parameters for `GET`:
+
+- `address`, `resolution`, `fps`, `status`
+
+`GET` success response (`200`) body example:
+
+```json
+[
+	{
+		"id": 1,
+		"address": "http://192.168.1.100/stream",
+		"resolution": "1920x1080",
+		"fps": 25,
+		"status": "active"
+	}
+]
+```
+
+`POST` request body example:
+
+```json
+{
+	"address": "http://192.168.1.100/stream",
+	"resolution": "1920x1080",
+	"fps": 25,
+	"status": "active"
+}
+```
+
+`POST` success response (`201`) body example:
+
+```json
+{
+	"id": 2,
+	"address": "http://192.168.1.101/stream",
+	"resolution": "1280x720",
+	"fps": 20,
+	"status": "active"
+}
+```
+
+Error conditions:
+
+- `401 Unauthorized` missing/invalid token
+- `400 Bad Request` validation error
+
+### Resource: Camera item
+
+Endpoint: `/cameras/{id}/`
+
+Methods:
+
+- `GET` retrieve camera
+- `PUT` update camera
+- `DELETE` delete camera
+
+`PUT` request body example:
+
+```json
+{
+	"address": "http://192.168.1.100/stream",
+	"resolution": "3840x2160",
+	"fps": 30,
+	"status": "active"
+}
+```
+
+`PUT` success response (`200`) body example:
+
+```json
+{
+	"id": 1,
+	"address": "http://192.168.1.100/stream",
+	"resolution": "3840x2160",
+	"fps": 30,
+	"status": "active"
+}
+```
+
+`DELETE` success response:
+
+- `204 No Content`
+
+Error conditions:
+
+- `401 Unauthorized`
+- `404 Not Found`
+- `400 Bad Request` (on invalid `PUT` payload)
+
+### Resource: Camera motions subresource
+
+Endpoint: `/cameras/{id}/motions/`
+
+Methods:
+
+- `GET` list motion events for camera
+- `POST` create motion event for camera
+
+Query parameters for `GET`:
+
+- `duration`, `threshold`, `timestamp`
+
+`POST` request body example:
+
+```json
+{
+	"duration": 4.2,
+	"threshold": 0.35
+}
+```
+
+`POST` success response (`201`) body example:
+
+```json
+{
+	"id": 10,
+	"camera": 1,
+	"timestamp": "2026-04-12T10:30:00Z",
+	"duration": 4.2,
+	"threshold": 0.35,
+	"created_at": "2026-04-12T10:30:00Z"
+}
+```
+
+Error conditions:
+
+- `401 Unauthorized`
+- `400 Bad Request`
+- `404 Not Found` (camera does not exist)
+
+### Resource: Motions collection
+
+Endpoint: `/motions/`
+
+Methods:
+
+- `GET` list motion events
+- `POST` create motion event
+
+Supported query parameters for `GET`:
+
+- `id`, `camera`, `duration`, `threshold`, `timestamp`, `created_at`
+
+`POST` request body example:
+
+```json
+{
+	"camera": 1,
+	"duration": 5.5,
+	"threshold": 0.25
+}
+```
+
+`POST` success response (`201`) body example:
+
+```json
+{
+	"id": 11,
+	"camera": 1,
+	"timestamp": "2026-04-12T10:40:00Z",
+	"duration": 5.5,
+	"threshold": 0.25,
+	"created_at": "2026-04-12T10:40:00Z"
+}
+```
+
+Error conditions:
+
+- `401 Unauthorized`
+- `400 Bad Request`
+
+### Resource: Motion item
+
+Endpoint: `/motions/{id}/`
+
+Methods:
+
+- `GET` retrieve motion event
+- `PUT` update motion event
+- `DELETE` delete motion event
+
+`PUT` request body example:
+
+```json
+{
+	"camera": 1,
+	"duration": 6.0,
+	"threshold": 0.3
+}
+```
+
+`PUT` success response (`200`) body example:
+
+```json
+{
+	"id": 11,
+	"camera": 1,
+	"timestamp": "2026-04-12T10:40:00Z",
+	"duration": 6.0,
+	"threshold": 0.3,
+	"created_at": "2026-04-12T10:40:00Z"
+}
+```
+
+`DELETE` success response:
+
+- `204 No Content`
+
+Error conditions:
+
+- `401 Unauthorized`
+- `404 Not Found`
+- `400 Bad Request` (on invalid `PUT` payload)
+
+### Resource: Motion images subresource
+
+Endpoint: `/motions/{id}/images/`
+
+Methods:
+
+- `GET` list images for motion event
+- `POST` create image under motion event
+
+Query parameters for `GET`:
+
+- `id`, `filepath`, `filesize`, `created_at`, `motion_event`
+
+`POST` request body example:
+
+```json
+{
+	"filepath": "http://storage.local/snapshots/210.jpg",
+	"filesize": 85412
+}
+```
+
+`POST` success response (`201`) body example:
+
+```json
+{
+	"id": 210,
+	"camera": 1,
+	"motion_event": 11,
+	"filepath": "http://storage.local/snapshots/210.jpg",
+	"filesize": 85412,
+	"created_at": "2026-04-12T10:40:02Z"
+}
+```
+
+Error conditions:
+
+- `401 Unauthorized`
+- `400 Bad Request`
+- `404 Not Found` (motion event does not exist)
+
+### Resource: Images collection
+
+Endpoint: `/images/`
+
+Methods:
+
+- `GET` list images
+- `POST` create image
+
+Supported query parameters for `GET`:
+
+- `motion_event`
+
+`POST` request body example:
+
+```json
+{
+	"motion_event": 11,
+	"filepath": "http://storage.local/snapshots/220.jpg",
+	"filesize": 102400
+}
+```
+
+`POST` success response (`201`) body example:
+
+```json
+{
+	"id": 220,
+	"camera": 1,
+	"motion_event": 11,
+	"filepath": "http://storage.local/snapshots/220.jpg",
+	"filesize": 102400,
+	"created_at": "2026-04-12T10:45:01Z"
+}
+```
+
+Error conditions:
+
+- `401 Unauthorized`
+- `400 Bad Request`
+
+### Resource: Image item
+
+Endpoint: `/images/{id}/`
+
+Methods:
+
+- `GET` retrieve image
+- `PUT` update image
+- `DELETE` delete image
+
+`PUT` request body example:
+
+```json
+{
+	"motion_event": 11,
+	"filepath": "http://storage.local/snapshots/220-updated.jpg",
+	"filesize": 103500
+}
+```
+
+`PUT` success response (`200`) body example:
+
+```json
+{
+	"id": 220,
+	"camera": 1,
+	"motion_event": 11,
+	"filepath": "http://storage.local/snapshots/220-updated.jpg",
+	"filesize": 103500,
+	"created_at": "2026-04-12T10:45:01Z"
+}
+```
+
+`DELETE` success response:
+
+- `204 No Content`
+
+Error conditions:
+
+- `401 Unauthorized`
+- `404 Not Found`
+- `400 Bad Request` (on invalid `PUT` payload)
+
+### Hypermedia profile
+
+This API currently uses plain JSON representations and does not implement a hypermedia media type.
 
 
 ---
@@ -139,13 +556,12 @@ Components currently implemented in the API project:
 - Automated tests in app test suites
 - Coverage setup and HTML report generation
 
-[LEFT] Deployment-specific tool description is still missing.
+For deployment:
 
-TODO:
+- Gunicorn production with 3 workers bound to port 8000 and Nginx installed natively on the VM for reverse proxy. 
 
-- Document production runtime choice (for example Gunicorn/Uvicorn + Nginx).
-- Document infrastructure approach (Docker/server) and why it was selected.
-- Document TLS/certificate tooling and alternatives.
+- Docker because the app becomes easier to reproduce accross our machines (consisting of Windows, Linux and Macs) and the VM. Simpler deployment from VM and more portable
+
 
 ---
 
@@ -181,10 +597,11 @@ You must deploy the Wep API in environment similar to the one proposed in Exerci
 
 Deployment status checklist:
 
-- [LEFT] Scripts to setup environment and deploy the web API
-- [LEFT] Certificate creation/maintenance software
-- [DONE] API-side README with setup and test instructions: [api/README.md](../api/README.md)
-- [LEFT] Clear note of self-implemented vs borrowed/AI-generated deployment code
+- Deployment automation script: [api/scripts/deploy_vm.sh](../api/scripts/deploy_vm.sh)
+- Full deployment guide (starts after SSH into VM): [api/DEPLOYMENT_README.md](../api/DEPLOYMENT_README.md)
+- The deployment script performs: git pull from deployment branch, Docker image rebuild, old container replacement, and container re-run.
+- Runtime environment template: [api/.env.example](../api/.env.example)
+- Container runtime definition: [api/Dockerfile](../api/Dockerfile)
 
 ---
 
