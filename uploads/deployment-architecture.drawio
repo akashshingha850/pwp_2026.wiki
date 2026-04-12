@@ -1,0 +1,97 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.6.6 Chrome/144.0.7559.236 Electron/40.8.4 Safari/537.36" version="29.6.6">
+  <diagram id="prod-arch" name="Production Deployment Architecture">
+    <mxGraphModel dx="2177" dy="1402" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="1080" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=24;fontStyle=1;" value="EyesEdge API - Production Deployment Architecture" vertex="1">
+          <mxGeometry height="40" width="880" x="230" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="internetZone" parent="1" style="swimlane;rounded=1;html=1;strokeWidth=2;strokeColor=#6c8ebf;fillColor=#dae8fc;fontSize=16;fontStyle=1;" value="Public Network" vertex="1">
+          <mxGeometry height="450" width="380" x="110" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="HjNo4h0mmO3tFbInduZR-1" connectable="0" parent="internetZone" style="group" value="" vertex="1">
+          <mxGeometry height="370" width="300" x="40" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="clientBrowser" parent="HjNo4h0mmO3tFbInduZR-1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontSize=16;" value="Web/Mobile Client&#xa;(Browser, curl, Postman)" vertex="1">
+          <mxGeometry height="90" width="300" as="geometry" />
+        </mxCell>
+        <mxCell id="dns" parent="HjNo4h0mmO3tFbInduZR-1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontSize=16;" value="DNS&#xa;eyesedge.example.com" vertex="1">
+          <mxGeometry height="80" width="240" x="30" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="internet" parent="HjNo4h0mmO3tFbInduZR-1" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;fontSize=16;" value="Internet" vertex="1">
+          <mxGeometry height="80" width="160" x="70" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="HjNo4h0mmO3tFbInduZR-1" source="clientBrowser" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" target="dns" value="HTTPS 443">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="HjNo4h0mmO3tFbInduZR-1" source="dns" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" target="internet" value="DNS resolve">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="privateZone" parent="1" style="swimlane;rounded=1;html=1;strokeWidth=2;strokeColor=#9673a6;fillColor=#f3e8ff;fontSize=16;fontStyle=1;" value="Cloud VM / Server (Private Network)" vertex="1">
+          <mxGeometry height="670" width="820" x="580" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="db" parent="privateZone" style="shape=cylinder;whiteSpace=wrap;html=1;boundedLbl=1;strokeColor=#9673a6;fillColor=#e1d5e7;fontSize=16;" value="SQLite" vertex="1">
+          <mxGeometry height="120" width="280" x="35" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="privateZone" source="django" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="db" value="ORM queries">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cache" parent="privateZone" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#f08e81;fillColor=#f8cecc;fontSize=16;" value="Cache&lt;br&gt;Redis (sessions/rate limits/queues)" vertex="1">
+          <mxGeometry height="120" width="290" x="30" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="privateZone" source="django" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;exitX=0;exitY=0.75;exitDx=0;exitDy=0;" target="cache" value="optional">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="HjNo4h0mmO3tFbInduZR-2" parent="privateZone" style="swimlane;whiteSpace=wrap;html=1;" value="docker container" vertex="1">
+          <mxGeometry height="600" width="420" x="380" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="django" parent="HjNo4h0mmO3tFbInduZR-2" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#82b366;fillColor=#d5e8d4;fontSize=16;" value="Django REST API (Gunicorn)&lt;br&gt;/api/token&lt;br&gt;/api/docs&lt;br&gt;/api/schema&lt;br&gt;/api/cameras&lt;div&gt;&amp;nbsp;/api/motions&lt;/div&gt;&lt;div&gt;/api/images&lt;/div&gt;" vertex="1">
+          <mxGeometry height="510" width="380" x="20" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="firewall" parent="privateZone" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#b85450;fillColor=#f8cecc;fontSize=16;" value="Firewall / Security Group&#xa;Allow 443, block others" vertex="1">
+          <mxGeometry height="90" width="300" x="30" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="reverseProxy" parent="privateZone" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#d79b00;fillColor=#fff2cc;fontSize=16;" value="Reverse Proxy (Nginx)&#xa;TLS termination + rate limiting" vertex="1">
+          <mxGeometry height="90" width="320" x="30" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="privateZone" source="firewall" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" target="reverseProxy" value="Forward 443">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="privateZone" source="reverseProxy" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" target="django" value="Proxy pass HTTP">
+          <mxGeometry relative="1" x="0.2857" y="-45" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="360" y="255" />
+              <mxPoint x="360" y="345" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="opsZone" parent="1" style="swimlane;rounded=1;html=1;strokeWidth=2;strokeColor=#82b366;fillColor=#d5e8d4;fontSize=16;fontStyle=1;" value="Operations" vertex="1">
+          <mxGeometry height="160" width="380" x="110" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="cicd" parent="opsZone" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#82b366;fillColor=#d5e8d4;fontSize=16;" value="CI/CD Pipeline&#xa;(GitHub Actions)" vertex="1">
+          <mxGeometry height="90" width="320" x="30" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="internet" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="firewall" value="HTTPS traffic">
+          <mxGeometry relative="1" x="-0.5514" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="530" y="480" />
+              <mxPoint x="530" y="195" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="reverseProxy" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="cicd" value="access logs">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="560" y="425" />
+              <mxPoint x="560" y="705" />
+            </Array>
+            <mxPoint x="1015.0000000000005" y="920" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

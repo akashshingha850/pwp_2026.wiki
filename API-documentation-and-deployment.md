@@ -68,7 +68,18 @@ For all resources you must cover:
 ---
 
 
-:pencil2: <em>Put the link to your API documentation here</em>
+API documentation is available at:
+
+- Interactive docs (Swagger UI): `http://86.50.20.115/api/docs/`
+- OpenAPI schema endpoint: `http://86.50.20.115/api/schema/`
+- OpenAPI source file in repository: [openapi.yaml](../openapi.yaml)
+
+ Covered API resources in documentation:
+
+- Auth token endpoint
+- Cameras endpoints
+- Motions endpoints
+- Images endpoints
 
 
 ---
@@ -95,7 +106,11 @@ You must provide an architecture diagram of the system ready for production depl
 
 ---
 
-:pencil2: *Add your diagram here*
+Deployment architecture diagram:
+
+![Deployment architecture](uploads/deployment-architecture.jpg)
+
+<!-- Source file (editable): [uploads/deployment-architecture.drawio](uploads/deployment-architecture.drawio) -->
 
 ---
 
@@ -115,7 +130,22 @@ List all components you are using and a description of the role and functionalit
 
 ---
 
-:pencil2: *Add your text here*
+Components currently implemented in the API project:
+
+- Django + Django REST Framework for API implementation
+- DRF Token Authentication for secured endpoints
+- `django-filter` for query parameter filtering
+- OpenAPI 3.0 documentation + Swagger UI integration
+- Automated tests in app test suites
+- Coverage setup and HTML report generation
+
+[LEFT] Deployment-specific tool description is still missing.
+
+TODO:
+
+- Document production runtime choice (for example Gunicorn/Uvicorn + Nginx).
+- Document infrastructure approach (Docker/server) and why it was selected.
+- Document TLS/certificate tooling and alternatives.
 
 ---
 
@@ -149,7 +179,12 @@ You must deploy the Wep API in environment similar to the one proposed in Exerci
 
 ---
 
-:pencil: *Do not need to write anything here. Deploy your API and include all necessary files in the repository*
+Deployment status checklist:
+
+- [LEFT] Scripts to setup environment and deploy the web API
+- [LEFT] Certificate creation/maintenance software
+- [DONE] API-side README with setup and test instructions: [api/README.md](../api/README.md)
+- [LEFT] Clear note of self-implemented vs borrowed/AI-generated deployment code
 
 ---
 
@@ -157,14 +192,24 @@ You must deploy the Wep API in environment similar to the one proposed in Exerci
 
 ---
 
-:pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
+GitHub Copilot (Free) was used during this deliverable to assist with API documentation and deployment documentation tasks. Specifically:
+
+- **OpenAPI documentation drafting and refinement**: AI assistance was used to draft and refine endpoint descriptions, request/response examples, and error response structures in [openapi.yaml](../openapi.yaml). The team then manually verified all documented paths and fields against implemented Django views and serializers.
+- **Documentation structure and wording**: AI was used to improve clarity and consistency in this chapter, including checklist wording, component descriptions, and section organization.
+
+All AI-assisted outputs were reviewed and validated manually before submission by:
+
+- Comparing documented endpoints with implemented API routes and behavior.
+- Verifying documentation links and deployment assets in the repository.
+- Running API tests and checking that documented authentication and response behavior matches implementation.
 
 ---
 
 # Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
+|OpenAPI specification and endpoint mapping|Akash Bappy, Taufiq Ahmed, Mesbahul Islam|6 h| 
+|Swagger UI and docs route integration| Taufiq Ahmed, Mesbahul Islam |3 h| 
+|Testing and coverage validation|Akash Bappy, Taufiq Ahmed |4 h| 
+|Architecture diagram and wiki write-up|Akash Bappy, Mesbahul Islam|5 h| 
+|Deployment scripts and environment setup|Akash Bappy, Taufiq Ahmed, Mesbahul Islam|6 h| 
