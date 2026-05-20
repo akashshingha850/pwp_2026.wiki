@@ -1,0 +1,181 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="screen-workflow" name="Page-1">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="730" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Title -->
+        <mxCell id="title" value="EyesEdge Web Client — Screen Workflow"
+          style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=22;fontStyle=1;fontColor=#1A237E;"
+          vertex="1" parent="1">
+          <mxGeometry x="0" y="5" width="1400" height="38" as="geometry"/>
+        </mxCell>
+
+        <!-- ══ Row 1: Login Screen ══ -->
+        <mxCell id="login" value="🔑  Login Screen"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8EAF6;strokeColor=#283593;fontSize=15;fontStyle=1;strokeWidth=2;shadow=1;arcSize=15;"
+          vertex="1" parent="1">
+          <mxGeometry x="550" y="52" width="300" height="68" as="geometry"/>
+        </mxCell>
+
+        <!-- ══ Row 2: Dashboard ══ -->
+        <mxCell id="dashboard" value="🏠  Dashboard"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1A237E;strokeColor=#0D47A1;fontColor=#FFFFFF;fontSize=15;fontStyle=1;strokeWidth=2;shadow=1;arcSize=15;"
+          vertex="1" parent="1">
+          <mxGeometry x="550" y="198" width="300" height="68" as="geometry"/>
+        </mxCell>
+
+        <!-- Sidebar note (left of dashboard) -->
+        <mxCell id="sidebar_note" value="🗂  Sidebar&#xa;always visible"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#263238;strokeColor=#37474F;fontColor=#90A4AE;fontSize=11;fontStyle=1;shadow=0;arcSize=12;"
+          vertex="1" parent="1">
+          <mxGeometry x="20" y="198" width="130" height="68" as="geometry"/>
+        </mxCell>
+
+        <!-- ══ Row 3: Main Screens ══ -->
+
+        <!-- Cameras -->
+        <mxCell id="cameras" value="📷  Cameras"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#1565C0;fontSize=14;fontStyle=1;strokeWidth=2;shadow=1;arcSize=15;"
+          vertex="1" parent="1">
+          <mxGeometry x="170" y="380" width="240" height="68" as="geometry"/>
+        </mxCell>
+
+        <!-- Motion Events -->
+        <mxCell id="motions" value="🔔  Motion Events"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;fontSize=14;fontStyle=1;strokeWidth=2;shadow=1;arcSize=15;"
+          vertex="1" parent="1">
+          <mxGeometry x="580" y="380" width="240" height="68" as="geometry"/>
+        </mxCell>
+
+        <!-- Images Gallery -->
+        <mxCell id="images" value="🖼️  Images Gallery"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#E65100;fontSize=14;fontStyle=1;strokeWidth=2;shadow=1;arcSize=15;"
+          vertex="1" parent="1">
+          <mxGeometry x="990" y="380" width="240" height="68" as="geometry"/>
+        </mxCell>
+
+        <!-- ══ Row 4: Sub-screens ══ -->
+
+        <!-- Add Camera Modal -->
+        <mxCell id="add_cam" value="➕  Add Camera&#xa;modal overlay"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAFAFA;strokeColor=#9E9E9E;fontSize=12;fontStyle=1;strokeWidth=1.5;arcSize=15;dashed=1;dashPattern=6 3;shadow=0;"
+          vertex="1" parent="1">
+          <mxGeometry x="14" y="556" width="182" height="58" as="geometry"/>
+        </mxCell>
+
+        <!-- Edit Camera -->
+        <mxCell id="edit_cam" value="✏️  Edit Camera&#xa;inline form"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAFAFA;strokeColor=#9E9E9E;fontSize=12;fontStyle=1;strokeWidth=1.5;arcSize=15;dashed=1;dashPattern=6 3;shadow=0;"
+          vertex="1" parent="1">
+          <mxGeometry x="206" y="556" width="182" height="58" as="geometry"/>
+        </mxCell>
+
+        <!-- Delete Confirmation Modal -->
+        <mxCell id="delete_cam" value="🗑️  Delete Confirm&#xa;modal overlay"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEBEE;strokeColor=#EF9A9A;fontSize=12;fontStyle=1;strokeWidth=1.5;arcSize=15;dashed=1;dashPattern=6 3;shadow=0;"
+          vertex="1" parent="1">
+          <mxGeometry x="398" y="556" width="182" height="58" as="geometry"/>
+        </mxCell>
+
+        <!-- Motion Event Detail -->
+        <mxCell id="event_detail" value="📄  Motion Event Detail&#xa;images for this event"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;fontSize=12;fontStyle=1;strokeWidth=2;arcSize=15;shadow=1;"
+          vertex="1" parent="1">
+          <mxGeometry x="580" y="556" width="240" height="58" as="geometry"/>
+        </mxCell>
+
+        <!-- Overlay note -->
+        <mxCell id="overlay_note" value="📋  Camera modals are overlays — the Cameras view stays in the background"
+          style="text;html=1;strokeColor=#CFD8DC;fillColor=#ECEFF1;align=center;fontSize=10;fontColor=#78909C;fontStyle=2;rounded=1;arcSize=5;strokeWidth=1;"
+          vertex="1" parent="1">
+          <mxGeometry x="14" y="630" width="566" height="22" as="geometry"/>
+        </mxCell>
+
+        <!-- Sidebar access note -->
+        <mxCell id="sidebar_access" value="* Cameras, Motion Events and Images Gallery are all directly reachable from the sidebar (SPA — no full-page reload)"
+          style="text;html=1;strokeColor=#CFD8DC;fillColor=#ECEFF1;align=left;fontSize=10;fontColor=#78909C;fontStyle=2;rounded=1;arcSize=5;strokeWidth=1;spacingLeft=6;"
+          vertex="1" parent="1">
+          <mxGeometry x="20" y="630" width="1360" height="22" as="geometry"/>
+        </mxCell>
+
+        <!-- ══════════ EDGES ══════════ -->
+
+        <!-- Login → Dashboard -->
+        <mxCell id="e1" value="valid credentials → token stored"
+          style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeColor=#283593;strokeWidth=2;fontSize=10;fontColor=#283593;fontStyle=1;"
+          edge="1" source="login" target="dashboard" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Dashboard → Cameras -->
+        <mxCell id="e2" value="Cameras"
+          style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeColor=#1565C0;strokeWidth=2;fontSize=10;fontColor=#1565C0;fontStyle=1;"
+          edge="1" source="dashboard" target="cameras" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Dashboard → Motion Events -->
+        <mxCell id="e3" value="Motion Events"
+          style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeColor=#2E7D32;strokeWidth=2;fontSize=10;fontColor=#2E7D32;fontStyle=1;"
+          edge="1" source="dashboard" target="motions" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Dashboard → Images Gallery -->
+        <mxCell id="e4" value="Images Gallery"
+          style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeColor=#E65100;strokeWidth=2;fontSize=10;fontColor=#E65100;fontStyle=1;"
+          edge="1" source="dashboard" target="images" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Sidebar → Cameras / Motions / Images (dashed, always-accessible) -->
+        <mxCell id="e5" value=""
+          style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=open;endFill=0;dashed=1;dashPattern=5 3;strokeColor=#546E7A;strokeWidth=1.5;exitX=1;exitY=0.3;exitDx=0;exitDy=0;"
+          edge="1" source="sidebar_note" target="cameras" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" value=""
+          style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=open;endFill=0;dashed=1;dashPattern=5 3;strokeColor=#546E7A;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;"
+          edge="1" source="sidebar_note" target="motions" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" value=""
+          style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=open;endFill=0;dashed=1;dashPattern=5 3;strokeColor=#546E7A;strokeWidth=1.5;exitX=1;exitY=0.7;exitDx=0;exitDy=0;"
+          edge="1" source="sidebar_note" target="images" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Cameras → Add Modal -->
+        <mxCell id="e8" value="＋ Add"
+          style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeColor=#9E9E9E;strokeWidth=1.5;fontSize=10;fontColor=#616161;fontStyle=1;"
+          edge="1" source="cameras" target="add_cam" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Cameras → Edit -->
+        <mxCell id="e9" value="Edit"
+          style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeColor=#9E9E9E;strokeWidth=1.5;fontSize=10;fontColor=#616161;fontStyle=1;"
+          edge="1" source="cameras" target="edit_cam" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Cameras → Delete -->
+        <mxCell id="e10" value="Delete"
+          style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeColor=#EF9A9A;strokeWidth=1.5;fontSize=10;fontColor=#C62828;fontStyle=1;"
+          edge="1" source="cameras" target="delete_cam" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Motion Events → Event Detail -->
+        <mxCell id="e11" value="click row"
+          style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeColor=#2E7D32;strokeWidth=2;fontSize=10;fontColor=#2E7D32;fontStyle=1;"
+          edge="1" source="motions" target="event_detail" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

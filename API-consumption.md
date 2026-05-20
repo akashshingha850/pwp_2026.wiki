@@ -172,6 +172,10 @@ Draw the screen workflow of your client (show the possible screens that you can 
 
 ---
 
+![Screen Workflow](uploads/screen-workflow.jpg)
+<!-- Source: pwp_2026.wiki/uploads/screen-workflow.drawio -->
+
+<!--
 ```
 [Login Screen]
       │
@@ -188,6 +192,7 @@ Draw the screen workflow of your client (show the possible screens that you can 
       │
       └──► [Images Gallery]
 ```
+-->
 
 Every screen except Login is accessible directly from the sidebar. The Images-for-Motion-Event sub-view is reached by clicking a row in the Motion Events list. All modals (Add, Edit, Delete confirm) appear as overlays on the Cameras screen without navigating away.
 
