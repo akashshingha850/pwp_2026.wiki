@@ -128,7 +128,7 @@ Make sincere comments about the course. How this course could be improved? What 
 
 ---
 
-To be honest I like project based learning and I think this course is very good in that aspect. I think the course could be improved by providing a pre recorded video tutorial that will explain how to build a RESTful API and a client application. I Although the course provides a lot of resources and materials, and the exercises that focused on project based work step by step. I think overall the course is very good for us as it focused on project based work rather than traditional work so it sould be be changed.
+ I like project based learning and I think this course is very good in that aspect. I think the course could be improved by providing a pre recorded video tutorial that will explain how to build a RESTful API and a client application. Although the course provides a lot of resources and materials, and the exercises that focused on project based work step by step. I think overall the course is very good for us as it focused on project based work rather than traditional work so it should not be changed.
 
 ---
 
