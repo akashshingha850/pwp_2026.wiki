@@ -65,9 +65,9 @@ Explain how you would improve your RESTful API and your client application. Try 
 
 ---
 
+ 
 
-
- From this course I have learned a lot about RESTful APIs and client-server architecture. first I have got to know how to build a RESTful APIS website that can be deployed in Server and accessed by client applications.
+ From this course I have learned a lot about RESTful APIs and client-server architecture. first I have got to know how to build a RESTful APIS website that can be deployed in Server and accessed by client applications. In future I would like to improve my RESTful API by adding more features such as object detection and giving notifications to the users when the object is detected. I would also like to improve my client application by adding more user-friendly features and making it more interactive. 
 
 ---
 
@@ -87,7 +87,7 @@ Discuss in this section the things that you would have done differently if you s
 ---
 
 
-:pencil2: *Write here your text*
+If I have to strat the project again after this course ends, I would like to start by planning the project more simple way. I would like to spend more time on designing the architecture of the RESTful API and the client application in simple way. I think initially I have tried to do too much and it has made the project more complex than it should be. 
 
 ---
 
@@ -108,7 +108,7 @@ Comment where you encountered the main difficulties while doing your project wor
 
 ---
 
-:pencil2: *Write here your text*
+To be honest the main difficulty I encountered while doing the project was defineing the endpoint to the users and also defining how the data data that will be sent to the server from the auxiliary applications. the easiest part of the project was to build the client application and do the backend logic also work with the motion detection part. 
 
 ---
 
@@ -128,7 +128,7 @@ Make sincere comments about the course. How this course could be improved? What 
 
 ---
 
-:pencil2: *Write here your text*
+To be honest I like project based learning and I think this course is very good in that aspect. I think the course could be improved by providing a pre recorded video tutorial that will explain how to build a RESTful API and a client application. I Although the course provides a lot of resources and materials, and the exercises that focused on project based work step by step. I think overall the course is very good for us as it focused on project based work rather than traditional work so it sould be be changed.
 
 ---
 
