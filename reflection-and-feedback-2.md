@@ -45,9 +45,9 @@ You can get a maximum of 5 points after completing the Analysis and Reflection s
 ## Student name
 ---
 
+<!-- :pencil2: *Write the name of the student that wrote this section* -->
 
-
-:pencil2: *Write the name of the student that wrote this section*
+**Name:** Akash Shingha Bappy. 
 
 ---
 ## Future Work
@@ -65,9 +65,9 @@ Explain how you would improve your RESTful API and your client application. Try 
 
 ---
 
+<!-- :pencil2: *Write here your text* -->
 
-
-:pencil2: *Write here your text*
+**Future work:** implement caching; improve error handling and logging; enhance client UI; add more auxiliary features. 
 
 ---
 
@@ -86,10 +86,13 @@ Discuss in this section the things that you would have done differently if you s
 
 ---
 
+<!-- :pencil2: *Write here your text* -->
+**Lessons learnt:** Code Management and code collaboration in team in Continuous Integration(CI); keep smaller commits; improve time estimation and communication; use case of mqtt vs RESTful API in real world applications; importance of testing and documentation in team projects. 
 
-:pencil2: *Write here your text*
 
 ---
+
+
 
 
 
@@ -108,9 +111,12 @@ Comment where you encountered the main difficulties while doing your project wor
 
 ---
 
-:pencil2: *Write here your text*
+<!-- :pencil2: *Write here your text* -->
+**Project comments:**  Main difficulties include integrating real-time streams and database migrations. Althogh, Some parts like auxiliary features were easier to implement but integrating all of them together and ensuring smooth functionality was hard for me. 
 
 ---
+
+
 
 ## Comments about the course
 <details>
@@ -128,7 +134,8 @@ Make sincere comments about the course. How this course could be improved? What 
 
 ---
 
-:pencil2: *Write here your text*
+<!-- :pencil2: *Write here your text* -->
+**Course comments :** More practical labs and video based help or tutorials would be helpful. Also, the course work +project together is more credit heavy, so maybe the project could be made a bit lighter or the credit number could be increased. Otherswise, the course structure is fine.
 
 ---
 

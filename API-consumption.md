@@ -103,31 +103,8 @@ Provide a use case diagram of your application. For each case, specify which is 
 | Browse all images | User | `GET /api/images/` |
 | View a specific image | User | `GET /api/images/<uuid>/` |
 
-<mark> ADD DRAWIO FIGURE </mark>
-```
-                ┌──────────────────────────────────────────────────────┐
-                │                   EyesEdge Client                    │
-                │                                                      │
-                │  ┌─────────────┐   ┌───────────────────────────┐    │
-                │  │   Log In    │   │      Dashboard            │    │
-                │  │ /api/token/ │   │ /cameras/ /motions/       │    │
-                │  └──────┬──────┘   │ /images/                  │    │
-                │         │          └───────────────────────────┘    │
-                │  ┌──────▼────────────────────────────────────────┐  │
-                │  │                  Cameras                       │  │
-                │  │  List (GET)  Add (POST)  Edit (PUT)  Del (DEL) │  │
-                │  └─────────────────────────────────────────────  ┘  │
-                │  ┌──────────────────────────────────────────────┐   │
-                │  │               Motion Events                   │   │
-                │  │     List (GET /motions/)                      │   │
-                │  │     View Images (GET /motions/<id>/images/)   │   │
-                │  └──────────────────────────────────────────────┘   │
-                │  ┌──────────────────────────────────────────────┐   │
-                │  │                  Images                       │   │
-                │  │     Gallery (GET /images/)                    │   │
-                │  └──────────────────────────────────────────────┘   │
-                └──────────────────────────────────────────────────────┘
-```
+![Use Case Diagram](uploads/use-case-client.jpg)
+<!-- Source: pwp_2026.wiki/uploads/use-case-client.drawio -->
 
 ---
 
@@ -147,10 +124,12 @@ Draw a diagram of the client layout. Students can use any software they want to 
 </details>
 
 ---
-<mark> ADD DRAWIO FIGURE </mark>
+![GUI Wireframe](uploads/gui-wireframe.jpg)
+<!-- Source: pwp_2026.wiki/uploads/gui-wireframe.drawio -->
 
 The client uses a fixed sidebar + main content layout (DaisyUI drawer pattern):
 
+<!--
 ```
 ┌────────────────────────────────────────────────────────────────┐
 │  ☰  EyesEdge                                   [user@email]    │
@@ -169,6 +148,7 @@ The client uses a fixed sidebar + main content layout (DaisyUI drawer pattern):
 │              │                                                  │
 └──────────────┴─────────────────────────────────────────────────┘
 ```
+-->
 
 - **Sidebar (dark):** navigation links — Dashboard, Cameras, Motion Events, Images; username display; Logout button.
 - **Main area (light):** context-dependent view rendered in place without full page reloads.

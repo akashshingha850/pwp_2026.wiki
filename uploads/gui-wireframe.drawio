@@ -1,0 +1,311 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="gui-wireframe" name="Page-1">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="780" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- ── Page Title ── -->
+        <mxCell id="title" value="EyesEdge Web Client — GUI Wireframe"
+          style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=22;fontStyle=1;fontColor=#1A237E;"
+          vertex="1" parent="1">
+          <mxGeometry x="0" y="5" width="1400" height="38" as="geometry"/>
+        </mxCell>
+
+        <!-- ══════════════════════════════════════════════════════ -->
+        <!-- BROWSER CHROME                                         -->
+        <!-- ══════════════════════════════════════════════════════ -->
+        <mxCell id="browser_chrome" value=""
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECEFF1;strokeColor=#607D8B;strokeWidth=2;arcSize=2;shadow=1;"
+          vertex="1" parent="1">
+          <mxGeometry x="60" y="48" width="1280" height="700" as="geometry"/>
+        </mxCell>
+
+        <!-- Address / tab bar -->
+        <mxCell id="addr_bar_bg" value=""
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CFD8DC;strokeColor=none;"
+          vertex="1" parent="1">
+          <mxGeometry x="60" y="48" width="1280" height="32" as="geometry"/>
+        </mxCell>
+        <!-- Traffic-light buttons -->
+        <mxCell id="btn_r" value="" style="ellipse;fillColor=#EF5350;strokeColor=#C62828;" vertex="1" parent="1">
+          <mxGeometry x="76" y="57" width="14" height="14" as="geometry"/>
+        </mxCell>
+        <mxCell id="btn_y" value="" style="ellipse;fillColor=#FFCA28;strokeColor=#F9A825;" vertex="1" parent="1">
+          <mxGeometry x="96" y="57" width="14" height="14" as="geometry"/>
+        </mxCell>
+        <mxCell id="btn_g" value="" style="ellipse;fillColor=#66BB6A;strokeColor=#43A047;" vertex="1" parent="1">
+          <mxGeometry x="116" y="57" width="14" height="14" as="geometry"/>
+        </mxCell>
+        <!-- URL bar -->
+        <mxCell id="url_bar" value="http://localhost:8000/eyesedge/"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#90A4AE;fontSize=11;fontColor=#78909C;arcSize=15;"
+          vertex="1" parent="1">
+          <mxGeometry x="145" y="52" width="1110" height="22" as="geometry"/>
+        </mxCell>
+
+        <!-- ══════════════════════════════════════════════════════ -->
+        <!-- APP NAV BAR  (y=80, h=42)                             -->
+        <!-- ══════════════════════════════════════════════════════ -->
+        <mxCell id="navbar_bg" value=""
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1A237E;strokeColor=none;"
+          vertex="1" parent="1">
+          <mxGeometry x="60" y="80" width="1280" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="nav_hamburger" value="☰"
+          style="text;html=1;strokeColor=none;fillColor=none;fontSize=18;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="72" y="82" width="36" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="nav_logo" value="EyesEdge"
+          style="text;html=1;strokeColor=none;fillColor=none;fontSize=16;fontColor=#FFFFFF;fontStyle=1;align=left;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="116" y="82" width="140" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="nav_user" value="👤  user@eyesedge.local"
+          style="text;html=1;strokeColor=none;fillColor=none;fontSize=11;fontColor=#90CAF9;align=right;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="1140" y="84" width="190" height="28" as="geometry"/>
+        </mxCell>
+
+        <!-- ══════════════════════════════════════════════════════ -->
+        <!-- SIDEBAR  (x=60, y=122, w=200, h=626)                  -->
+        <!-- ══════════════════════════════════════════════════════ -->
+        <mxCell id="sidebar_bg" value=""
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#263238;strokeColor=none;"
+          vertex="1" parent="1">
+          <mxGeometry x="60" y="122" width="200" height="626" as="geometry"/>
+        </mxCell>
+
+        <!-- Dashboard — active -->
+        <mxCell id="nav_item_active" value=""
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#37474F;strokeColor=none;"
+          vertex="1" parent="1">
+          <mxGeometry x="60" y="142" width="200" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="nav_active_bar" value=""
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#42A5F5;strokeColor=none;"
+          vertex="1" parent="1">
+          <mxGeometry x="60" y="142" width="4" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="nav_dashboard" value="Dashboard"
+          style="text;html=1;strokeColor=none;fillColor=none;fontSize=13;fontColor=#FFFFFF;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=18;"
+          vertex="1" parent="1">
+          <mxGeometry x="64" y="142" width="192" height="36" as="geometry"/>
+        </mxCell>
+
+        <!-- Cameras -->
+        <mxCell id="nav_cameras" value="Cameras"
+          style="text;html=1;strokeColor=none;fillColor=none;fontSize=13;fontColor=#B0BEC5;align=left;verticalAlign=middle;spacingLeft=22;"
+          vertex="1" parent="1">
+          <mxGeometry x="60" y="184" width="200" height="36" as="geometry"/>
+        </mxCell>
+
+        <!-- Motion Events -->
+        <mxCell id="nav_motions" value="Motion Events"
+          style="text;html=1;strokeColor=none;fillColor=none;fontSize=13;fontColor=#B0BEC5;align=left;verticalAlign=middle;spacingLeft=22;"
+          vertex="1" parent="1">
+          <mxGeometry x="60" y="220" width="200" height="36" as="geometry"/>
+        </mxCell>
+
+        <!-- Images -->
+        <mxCell id="nav_images" value="Images"
+          style="text;html=1;strokeColor=none;fillColor=none;fontSize=13;fontColor=#B0BEC5;align=left;verticalAlign=middle;spacingLeft=22;"
+          vertex="1" parent="1">
+          <mxGeometry x="60" y="256" width="200" height="36" as="geometry"/>
+        </mxCell>
+
+        <!-- Divider in sidebar -->
+        <mxCell id="sidebar_divider" value=""
+          style="endArrow=none;strokeColor=#37474F;strokeWidth=1;"
+          edge="1" parent="1">
+          <mxGeometry x="80" y="306" as="geometry">
+            <mxPoint x="80" y="306" as="sourcePoint"/>
+            <mxPoint x="240" y="306" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Logout button -->
+        <mxCell id="btn_logout" value="Logout"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#C62828;strokeColor=#B71C1C;fontColor=#FFFFFF;fontSize=12;fontStyle=1;shadow=1;arcSize=10;"
+          vertex="1" parent="1">
+          <mxGeometry x="80" y="708" width="140" height="32" as="geometry"/>
+        </mxCell>
+
+        <!-- ══════════════════════════════════════════════════════ -->
+        <!-- MAIN CONTENT AREA  (x=260, y=122, w=1080, h=626)      -->
+        <!-- ══════════════════════════════════════════════════════ -->
+        <mxCell id="main_bg" value=""
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F7FA;strokeColor=#B0BEC5;strokeWidth=1;"
+          vertex="1" parent="1">
+          <mxGeometry x="260" y="122" width="1080" height="626" as="geometry"/>
+        </mxCell>
+
+        <!-- Page heading -->
+        <mxCell id="main_heading" value="Dashboard"
+          style="text;html=1;strokeColor=none;fillColor=none;fontSize=18;fontStyle=1;fontColor=#1A237E;align=left;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="280" y="130" width="200" height="28" as="geometry"/>
+        </mxCell>
+
+        <!-- ── Stat Cards Row (y=166, h=96) ── -->
+        <!-- Card: Cameras -->
+        <mxCell id="card_cam" value=""
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#90CAF9;strokeWidth=2;shadow=1;arcSize=8;"
+          vertex="1" parent="1">
+          <mxGeometry x="280" y="166" width="326" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="card_cam_icon" value="📷  Cameras"
+          style="text;html=1;strokeColor=none;fillColor=none;fontSize=12;fontStyle=1;fontColor=#1565C0;align=left;verticalAlign=top;"
+          vertex="1" parent="1">
+          <mxGeometry x="298" y="178" width="180" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="card_cam_num" value="12"
+          style="text;html=1;strokeColor=none;fillColor=none;fontSize=36;fontStyle=1;fontColor=#1565C0;align=left;verticalAlign=bottom;"
+          vertex="1" parent="1">
+          <mxGeometry x="298" y="200" width="80" height="48" as="geometry"/>
+        </mxCell>
+
+        <!-- Card: Motions -->
+        <mxCell id="card_mot" value=""
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#A5D6A7;strokeWidth=2;shadow=1;arcSize=8;"
+          vertex="1" parent="1">
+          <mxGeometry x="626" y="166" width="326" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="card_mot_icon" value="🔔  Motion Events"
+          style="text;html=1;strokeColor=none;fillColor=none;fontSize=12;fontStyle=1;fontColor=#2E7D32;align=left;verticalAlign=top;"
+          vertex="1" parent="1">
+          <mxGeometry x="644" y="178" width="200" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="card_mot_num" value="87"
+          style="text;html=1;strokeColor=none;fillColor=none;fontSize=36;fontStyle=1;fontColor=#2E7D32;align=left;verticalAlign=bottom;"
+          vertex="1" parent="1">
+          <mxGeometry x="644" y="200" width="80" height="48" as="geometry"/>
+        </mxCell>
+
+        <!-- Card: Images -->
+        <mxCell id="card_img" value=""
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#FFCC80;strokeWidth=2;shadow=1;arcSize=8;"
+          vertex="1" parent="1">
+          <mxGeometry x="972" y="166" width="326" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="card_img_icon" value="🖼️  Images"
+          style="text;html=1;strokeColor=none;fillColor=none;fontSize=12;fontStyle=1;fontColor=#E65100;align=left;verticalAlign=top;"
+          vertex="1" parent="1">
+          <mxGeometry x="990" y="178" width="160" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="card_img_num" value="214"
+          style="text;html=1;strokeColor=none;fillColor=none;fontSize=36;fontStyle=1;fontColor=#E65100;align=left;verticalAlign=bottom;"
+          vertex="1" parent="1">
+          <mxGeometry x="990" y="200" width="100" height="48" as="geometry"/>
+        </mxCell>
+
+        <!-- ── Latest Motion Event banner ── -->
+        <mxCell id="event_banner" value=""
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B0BEC5;strokeWidth=1;shadow=0;arcSize=4;"
+          vertex="1" parent="1">
+          <mxGeometry x="280" y="278" width="1018" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="event_label" value="⚡  Latest Motion Event"
+          style="text;html=1;strokeColor=none;fillColor=none;fontSize=12;fontStyle=1;fontColor=#37474F;align=left;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="298" y="282" width="220" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="event_detail" value="2026-05-17 10:00:45  ·  Camera: 60ddc147  ·  Duration: 2.3 s"
+          style="text;html=1;strokeColor=none;fillColor=none;fontSize=12;fontColor=#607D8B;align=left;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="298" y="304" width="560" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="event_arrow" value="View →"
+          style="text;html=1;strokeColor=none;fillColor=none;fontSize=12;fontColor=#1565C0;fontStyle=1;align=right;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="1220" y="290" width="70" height="24" as="geometry"/>
+        </mxCell>
+
+        <!-- ── Content Area: Cameras table ── -->
+        <!-- Toolbar: section label + Add button -->
+        <mxCell id="section_label" value="Cameras"
+          style="text;html=1;strokeColor=none;fillColor=none;fontSize=15;fontStyle=1;fontColor=#1A237E;align=left;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="280" y="344" width="160" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="btn_add" value="＋  Add Camera"
+          style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1565C0;strokeColor=#0D47A1;fontColor=#FFFFFF;fontSize=12;fontStyle=1;shadow=1;arcSize=10;"
+          vertex="1" parent="1">
+          <mxGeometry x="1148" y="342" width="150" height="32" as="geometry"/>
+        </mxCell>
+
+        <!-- Table header -->
+        <mxCell id="tbl_header" value=""
+          style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#90CAF9;strokeWidth=1;"
+          vertex="1" parent="1">
+          <mxGeometry x="280" y="382" width="1018" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="th_name"   value="Name / Stream URL" style="text;html=1;strokeColor=none;fillColor=none;fontSize=11;fontStyle=1;fontColor=#1565C0;align=left;spacingLeft=8;"  vertex="1" parent="1"><mxGeometry x="280" y="382" width="260" height="30" as="geometry"/></mxCell>
+        <mxCell id="th_res"    value="Resolution"        style="text;html=1;strokeColor=none;fillColor=none;fontSize=11;fontStyle=1;fontColor=#1565C0;align=left;"                vertex="1" parent="1"><mxGeometry x="546" y="382" width="120" height="30" as="geometry"/></mxCell>
+        <mxCell id="th_fps"    value="FPS"               style="text;html=1;strokeColor=none;fillColor=none;fontSize=11;fontStyle=1;fontColor=#1565C0;align=left;"                vertex="1" parent="1"><mxGeometry x="672" y="382" width="60"  height="30" as="geometry"/></mxCell>
+        <mxCell id="th_status" value="Status"            style="text;html=1;strokeColor=none;fillColor=none;fontSize=11;fontStyle=1;fontColor=#1565C0;align=left;"                vertex="1" parent="1"><mxGeometry x="738" y="382" width="100" height="30" as="geometry"/></mxCell>
+        <mxCell id="th_act"    value="Actions"           style="text;html=1;strokeColor=none;fillColor=none;fontSize=11;fontStyle=1;fontColor=#1565C0;align=left;"                vertex="1" parent="1"><mxGeometry x="1160" y="382" width="130" height="30" as="geometry"/></mxCell>
+
+        <!-- Row 1 (white) -->
+        <mxCell id="row1_bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#E0E0E0;" vertex="1" parent="1">
+          <mxGeometry x="280" y="412" width="1018" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="r1_name"   value="rtsp://192.168.1.10/stream" style="text;html=1;strokeColor=none;fillColor=none;fontSize=11;fontColor=#424242;align=left;spacingLeft=8;" vertex="1" parent="1"><mxGeometry x="280" y="412" width="260" height="30" as="geometry"/></mxCell>
+        <mxCell id="r1_res"    value="1920 × 1080"                style="text;html=1;strokeColor=none;fillColor=none;fontSize=11;fontColor=#424242;align=left;"               vertex="1" parent="1"><mxGeometry x="546" y="412" width="120" height="30" as="geometry"/></mxCell>
+        <mxCell id="r1_fps"    value="25"                         style="text;html=1;strokeColor=none;fillColor=none;fontSize=11;fontColor=#424242;align=left;"               vertex="1" parent="1"><mxGeometry x="672" y="412" width="60"  height="30" as="geometry"/></mxCell>
+        <mxCell id="r1_status" value="🟢  online"                 style="text;html=1;strokeColor=none;fillColor=none;fontSize=11;fontColor=#2E7D32;align=left;"               vertex="1" parent="1"><mxGeometry x="738" y="412" width="100" height="30" as="geometry"/></mxCell>
+        <mxCell id="r1_edit"   value="Edit"   style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF9C4;strokeColor=#F9A825;fontSize=10;arcSize=20;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="1160" y="416" width="52" height="22" as="geometry"/></mxCell>
+        <mxCell id="r1_del"    value="Delete" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEBEE;strokeColor=#EF9A9A;fontSize=10;arcSize=20;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="1220" y="416" width="60" height="22" as="geometry"/></mxCell>
+
+        <!-- Row 2 (striped) -->
+        <mxCell id="row2_bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F9FAFB;strokeColor=#E0E0E0;" vertex="1" parent="1">
+          <mxGeometry x="280" y="442" width="1018" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="r2_name"   value="rtsp://192.168.1.11/stream" style="text;html=1;strokeColor=none;fillColor=none;fontSize=11;fontColor=#424242;align=left;spacingLeft=8;" vertex="1" parent="1"><mxGeometry x="280" y="442" width="260" height="30" as="geometry"/></mxCell>
+        <mxCell id="r2_res"    value="1280 × 720"                 style="text;html=1;strokeColor=none;fillColor=none;fontSize=11;fontColor=#424242;align=left;"               vertex="1" parent="1"><mxGeometry x="546" y="442" width="120" height="30" as="geometry"/></mxCell>
+        <mxCell id="r2_fps"    value="15"                         style="text;html=1;strokeColor=none;fillColor=none;fontSize=11;fontColor=#424242;align=left;"               vertex="1" parent="1"><mxGeometry x="672" y="442" width="60"  height="30" as="geometry"/></mxCell>
+        <mxCell id="r2_status" value="⚫  offline"                style="text;html=1;strokeColor=none;fillColor=none;fontSize=11;fontColor=#757575;align=left;"               vertex="1" parent="1"><mxGeometry x="738" y="442" width="100" height="30" as="geometry"/></mxCell>
+        <mxCell id="r2_edit"   value="Edit"   style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF9C4;strokeColor=#F9A825;fontSize=10;arcSize=20;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="1160" y="446" width="52" height="22" as="geometry"/></mxCell>
+        <mxCell id="r2_del"    value="Delete" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEBEE;strokeColor=#EF9A9A;fontSize=10;arcSize=20;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="1220" y="446" width="60" height="22" as="geometry"/></mxCell>
+
+        <!-- Row 3 -->
+        <mxCell id="row3_bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#E0E0E0;" vertex="1" parent="1">
+          <mxGeometry x="280" y="472" width="1018" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="r3_name"   value="rtsp://192.168.1.12/stream" style="text;html=1;strokeColor=none;fillColor=none;fontSize=11;fontColor=#424242;align=left;spacingLeft=8;" vertex="1" parent="1"><mxGeometry x="280" y="472" width="260" height="30" as="geometry"/></mxCell>
+        <mxCell id="r3_res"    value="1920 × 1080"                style="text;html=1;strokeColor=none;fillColor=none;fontSize=11;fontColor=#424242;align=left;"               vertex="1" parent="1"><mxGeometry x="546" y="472" width="120" height="30" as="geometry"/></mxCell>
+        <mxCell id="r3_fps"    value="25"                         style="text;html=1;strokeColor=none;fillColor=none;fontSize=11;fontColor=#424242;align=left;"               vertex="1" parent="1"><mxGeometry x="672" y="472" width="60"  height="30" as="geometry"/></mxCell>
+        <mxCell id="r3_status" value="🟢  online"                 style="text;html=1;strokeColor=none;fillColor=none;fontSize=11;fontColor=#2E7D32;align=left;"               vertex="1" parent="1"><mxGeometry x="738" y="472" width="100" height="30" as="geometry"/></mxCell>
+        <mxCell id="r3_edit"   value="Edit"   style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF9C4;strokeColor=#F9A825;fontSize=10;arcSize=20;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="1160" y="476" width="52" height="22" as="geometry"/></mxCell>
+        <mxCell id="r3_del"    value="Delete" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEBEE;strokeColor=#EF9A9A;fontSize=10;arcSize=20;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="1220" y="476" width="60" height="22" as="geometry"/></mxCell>
+
+        <!-- Row 4 (striped) -->
+        <mxCell id="row4_bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F9FAFB;strokeColor=#E0E0E0;" vertex="1" parent="1">
+          <mxGeometry x="280" y="502" width="1018" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="r4_name"   value="rtsp://192.168.1.13/stream" style="text;html=1;strokeColor=none;fillColor=none;fontSize=11;fontColor=#424242;align=left;spacingLeft=8;" vertex="1" parent="1"><mxGeometry x="280" y="502" width="260" height="30" as="geometry"/></mxCell>
+        <mxCell id="r4_res"    value="640 × 480"                  style="text;html=1;strokeColor=none;fillColor=none;fontSize=11;fontColor=#424242;align=left;"               vertex="1" parent="1"><mxGeometry x="546" y="502" width="120" height="30" as="geometry"/></mxCell>
+        <mxCell id="r4_fps"    value="10"                         style="text;html=1;strokeColor=none;fillColor=none;fontSize=11;fontColor=#424242;align=left;"               vertex="1" parent="1"><mxGeometry x="672" y="502" width="60"  height="30" as="geometry"/></mxCell>
+        <mxCell id="r4_status" value="🟢  online"                 style="text;html=1;strokeColor=none;fillColor=none;fontSize=11;fontColor=#2E7D32;align=left;"               vertex="1" parent="1"><mxGeometry x="738" y="502" width="100" height="30" as="geometry"/></mxCell>
+        <mxCell id="r4_edit"   value="Edit"   style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF9C4;strokeColor=#F9A825;fontSize=10;arcSize=20;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="1160" y="506" width="52" height="22" as="geometry"/></mxCell>
+        <mxCell id="r4_del"    value="Delete" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEBEE;strokeColor=#EF9A9A;fontSize=10;arcSize=20;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="1220" y="506" width="60" height="22" as="geometry"/></mxCell>
+
+        <!-- Pagination -->
+        <mxCell id="pagination" value="Showing 1–4 of 12 cameras   ‹ Prev   1   2   3   Next ›"
+          style="text;html=1;strokeColor=none;fillColor=none;fontSize=11;fontColor=#78909C;align=center;verticalAlign=middle;"
+          vertex="1" parent="1">
+          <mxGeometry x="280" y="546" width="1018" height="24" as="geometry"/>
+        </mxCell>
+
+        <!-- Mobile note -->
+        <mxCell id="mobile_note" value="📱  On mobile: sidebar collapses to ☰ hamburger drawer (DaisyUI drawer pattern)"
+          style="text;html=1;strokeColor=#B0BEC5;fillColor=#ECEFF1;align=center;fontSize=11;fontColor=#607D8B;fontStyle=2;rounded=1;arcSize=5;strokeWidth=1;"
+          vertex="1" parent="1">
+          <mxGeometry x="280" y="586" width="1018" height="28" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
