@@ -242,6 +242,7 @@ The client source is located in `api/eyesedge/` and is served as static files by
 
 **Image gallery**
 ![Image gallery](uploads/user_interface/images.png)
+
 ---
 
 
@@ -296,7 +297,7 @@ The bridge service acts as the translation layer between the MQTT bus and the RE
 
 ---
 
-<mark>### Functional requirements</mark>
+### Functional requirements
 
 <details>
 <summary>
@@ -312,6 +313,10 @@ Provide a diagram that shows how the service communicates with other parts in th
 
 ---
 
+![Service Architecture](uploads/service-architecture.jpg)
+<!-- Source: pwp_2026.wiki/uploads/service-architecture.drawio -->
+
+<!--
 ```
  ┌──────────────────────────────┐
  │   Raspberry Pi (auxiliary/)  │
@@ -358,6 +363,7 @@ Provide a diagram that shows how the service communicates with other parts in th
  │  Motions / Images          │
  └────────────────────────────┘
 ```
+-->
 
 ---
 ## Auxiliary service implementation
