@@ -248,7 +248,20 @@ The client source is located in `api/eyesedge/` and is served as static files by
 
 <mark> **Screenshots below show the final client:** </mark>
 
-> *(Add screenshots: Login page, Dashboard summary cards, Cameras table with Add/Edit controls, Motion Events list, Image gallery)*
+**Login page**
+![Login page](uploads/user_interface/login.png)
+
+**Dashboard summary cards**
+![Dashboard summary cards](uploads/user_interface/dashboard.png)
+
+**Cameras table with Add/Edit controls**
+![Cameras table](uploads/user_interface/camera.png)
+
+**Motion Events list**
+![Motion Events list](uploads/user_interface/motion%20enent.png)
+
+**Image gallery**
+![Image gallery](uploads/user_interface/images.png)
 ---
 
 
