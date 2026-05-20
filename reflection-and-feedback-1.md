@@ -108,7 +108,7 @@ Comment where you encountered the main difficulties while doing your project wor
 
 ---
 
-To be honest the main difficulty I encountered while doing the project was defineing the endpoint to the users and also defining how the data data that will be sent to the server from the auxiliary applications. the easiest part of the project was to build the client application and do the backend logic also work with the motion detection part. 
+The main difficulty I encountered while doing the project was defineing the endpoint to the users and also defining how the data data that will be sent to the server from the auxiliary applications. the easiest part of the project was to build the client application and do the backend logic also work with the motion detection part. 
 
 ---
 
